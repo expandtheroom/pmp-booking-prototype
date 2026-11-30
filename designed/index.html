@@ -18,11 +18,11 @@
 :root{
   /* tokens: names mirror the Figma variables in "Design | PMP Mental Health" */
   --text-utility:#473f31; --text-nav:#2d271d; --text-primary:#5d5341; --text-heading:#463210; --text-supporting:#785711;
-  --text-link:#255053; --text-on-action:#fff; --text-accent:#924327; --text-signal-error:#801f2c; --text-signal-info:#255053; --text-muted:#67635d; --text-disabled:#a9a6a0;
+  --text-link:#255053; --text-on-action:#fff; --text-accent:#924327; --text-signal-error:#801f2c; --text-signal-info:#255053; --text-muted:#67635d; --text-disabled:#b3b1ae;
   --surface-page:#fff; --surface-action-primary:#006b70; --surface-action-secondary:#f7fafa; --text-on-action-secondary:#1a3c3e;
   --border-action:#418589; --border-default:#dbd3c4; --border-subtle:#ede7dc; --border-strong:#7c715e; --border-error:#d0364e; --border-focus:#006b70;
   --surface-warm-subtle:#fbfaf4; --surface-warm-neutral-subtle:#fcf9f5; --surface-glow-sky:#e8f5f9; --surface-warm-muted:#faf5e6;
-  --surface-accent-subtle:#fff8f3; --surface-info-subtle:#cce7ec; --surface-warning-subtle:#faeed2; --surface-cool-strong:#486365; --icon-emphasis:#003e42;
+  --surface-accent-subtle:#fff8f3; --surface-info-subtle:#cce7ec; --surface-warning-subtle:#faeed2; --surface-cool-strong:#486365; --surface-cool-neutral-strong:#557577; --surface-strong-complete:#668a8d; --border-accent:#006b70; --icon-emphasis:#003e42;
   --radius-xs:4px; --radius-md:10px; --radius-lg:12px; --radius-xl:16px; --radius-3xl:24px; --radius-full:999px;
   --font-body:'proxima-nova','Proxima Nova','Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
   --font-display:'Tiempos Headline','Newsreader',Georgia,serif;
@@ -103,10 +103,10 @@ h3{font-size:24px;line-height:29px;font-weight:600;color:var(--text-heading)}
 
 /* Booking steps (4275:12996) */
 .stepper{display:flex;gap:4px;align-items:center;list-style:none;margin:0;padding:0}
-.stepper li{display:flex;gap:8px;align-items:center;font-size:14px;line-height:20px;color:var(--text-supporting)}
-.stepper li+li:before{content:"";width:16px;height:1px;background:var(--icon-emphasis);margin-right:-4px;margin-left:0}
-.stepper .mk{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;border:1.5px solid var(--border-strong);color:var(--text-supporting)}
-.stepper li.done .mk{background:var(--surface-cool-strong);border-color:var(--surface-cool-strong);color:#fff}
+.stepper li{display:flex;gap:8px;align-items:center;font-size:14px;line-height:20px;color:var(--text-muted)}
+.stepper li+li:before{content:"";width:16px;height:1px;background:var(--border-default);margin-right:-4px;margin-left:0}
+.stepper .mk{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;border:1.5px solid var(--border-strong);color:var(--text-muted)}
+.stepper li.done .mk{background:var(--surface-strong-complete);border-color:var(--surface-strong-complete);color:#fff}
 .stepper li.done{color:var(--text-primary)}
 .stepper li.now .mk{background:var(--surface-action-primary);border-color:var(--surface-action-primary);color:#fff}
 .stepper li.now{font-weight:600;color:var(--text-heading)}
@@ -116,7 +116,7 @@ h3{font-size:24px;line-height:29px;font-weight:600;color:var(--text-heading)}
 .stepper-m .bars{display:flex;gap:4px}
 .stepper-m .bars i{flex:1;height:4px;border-radius:4px;background:var(--border-default)}
 .stepper-m .bars i.on{background:var(--surface-action-primary)}
-.stepper-m .txt{font-size:14px;line-height:20px;font-weight:600;color:var(--text-heading)}
+.stepper-m .txt{font-size:14px;line-height:20px;font-weight:600;color:var(--text-muted)}
 
 /* Button (4127:20727) */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:57px;padding:14px 30px;background:var(--surface-action-secondary);border:2px solid var(--border-action);border-radius:var(--radius-full);cursor:pointer;text-decoration:none;font-weight:600;font-size:18px;line-height:25px;color:var(--text-on-action-secondary);white-space:nowrap}
@@ -159,10 +159,10 @@ details.why p{padding:8px 0 0;max-width:560px}
 .mark{flex:none;width:21px;height:21px;border:1px solid var(--border-strong);border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;margin:0 5px 0 0}
 .opt .mark{margin:0}
 .opt--check .mark,.check-inline .mark{border-radius:var(--radius-xs)}
-.opt:has(input:checked){border-color:var(--surface-cool-strong);box-shadow:inset 0 0 0 1px var(--surface-cool-strong)}
-.opt:has(input:checked) .mark{border-color:var(--surface-cool-strong)}
-.opt:has(input:checked) .mark:after{content:"";width:11px;height:11px;background:var(--surface-cool-strong);border-radius:50%}
-.opt--check:has(input:checked) .mark,.check-inline:has(input:checked) .mark{background:var(--surface-cool-strong)}
+.opt:has(input:checked){border-color:var(--border-accent);box-shadow:inset 0 0 0 1px var(--border-accent)}
+.opt:has(input:checked) .mark{border-color:var(--border-accent)}
+.opt:has(input:checked) .mark:after{content:"";width:13px;height:13px;background:var(--border-accent);border-radius:50%}
+.opt--check:has(input:checked) .mark,.check-inline:has(input:checked) .mark{background:var(--surface-action-primary);border-color:var(--border-accent)}
 .opt--check:has(input:checked) .mark:after,.check-inline:has(input:checked) .mark:after{width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;border-radius:0;background:none;transform:rotate(45deg) translate(-1px,-1px)}
 .opt:has(input:focus-visible){outline:2px solid var(--border-focus);outline-offset:2px}
 .opt__body{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -172,8 +172,8 @@ details.why p{padding:8px 0 0;max-width:560px}
 .radio-inline{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:48px;width:auto;max-width:100%;font-size:16px;line-height:22px}
 .radio-inline input{position:absolute;opacity:0}
 .radio-inline .mark{margin:0}
-.radio-inline:has(input:checked) .mark{border-color:var(--surface-cool-strong);border-width:2px}
-.radio-inline:has(input:checked) .mark:after{content:"";width:11px;height:11px;background:var(--surface-cool-strong);border-radius:50%}
+.radio-inline:has(input:checked) .mark{border-color:var(--border-accent)}
+.radio-inline:has(input:checked) .mark:after{content:"";width:13px;height:13px;background:var(--border-accent);border-radius:50%}
 .radio-inline:has(input:focus-visible){outline:2px solid var(--border-focus);outline-offset:2px}
 .check-inline{display:flex;align-items:center;gap:8px;cursor:pointer;width:fit-content;min-height:48px;font-size:16px}
 .check-inline input{position:absolute;opacity:0}
@@ -200,7 +200,7 @@ details.why p{padding:8px 0 0;max-width:560px}
 /* FilterChip / time pill (4411:56581) */
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pill{height:48px;padding:0 20px;background:var(--surface-action-secondary);border:2px solid var(--border-action);border-radius:var(--radius-full);cursor:pointer;font-weight:600;font-size:16px;line-height:22px;color:var(--text-on-action-secondary);white-space:nowrap}
-.pill[aria-pressed="true"]{background:var(--surface-cool-strong);border-color:var(--surface-cool-strong);color:#fff}
+.pill[aria-pressed="true"]{background:var(--surface-cool-neutral-strong);border-color:var(--surface-cool-neutral-strong);color:#fff}
 .period{font-weight:600;font-size:16px;line-height:22px;margin:0 0 8px;color:var(--text-primary)}
 
 /* DatePicker (4401:40905) */
@@ -219,7 +219,7 @@ details.why p{padding:8px 0 0;max-width:560px}
 .cal__day.out{font-weight:700;color:var(--text-muted);-webkit-text-fill-color:var(--text-muted)}
 .cal__day.avail{font-weight:700;color:var(--text-heading);-webkit-text-fill-color:var(--text-heading);cursor:pointer}
 .cal__day.avail:hover{background:var(--surface-warm-muted)}
-.cal__day.sel{background:var(--surface-cool-strong);color:#fff;-webkit-text-fill-color:#fff;font-weight:700}
+.cal__day.sel{background:var(--surface-cool-neutral-strong);color:#fff;-webkit-text-fill-color:#fff;font-weight:700}
 
 /* Slot picker */
 .slots{display:flex;gap:32px;align-items:flex-start}
@@ -294,33 +294,33 @@ dialog h2{padding-right:56px}
 .prof__close{position:absolute;top:-8px;right:-8px;width:48px;height:48px;background:url(assets/close-modal.svg) center/16px no-repeat;border:0;font-size:0;cursor:pointer}
 .prof__header{display:flex;gap:40px;align-items:center;justify-content:space-between;padding-top:40px}
 #profile.is-mobile .prof__header{flex-direction:column-reverse;gap:24px;align-items:flex-start}
-.prof__photo{width:494px;height:331px;flex:none;border-radius:var(--radius-xl);background:var(--border-default) center/cover no-repeat}
+.prof__photo{width:494px;height:410px;flex:none;border-radius:var(--radius-3xl);background:var(--border-default) center/cover no-repeat}
 #profile.is-mobile .prof__photo{width:100%;height:240px}
 .prof__who{display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:0}
-.prof__name{font-family:var(--font-display);font-weight:300;font-size:56px;line-height:62px;letter-spacing:-.5px;color:var(--text-heading)}
-.prof__cred{font-size:24px;line-height:29px;font-weight:600;color:var(--text-heading)}
-#profile.is-mobile .prof__name{font-size:40px;line-height:46px}
-.prof__sec{display:flex;gap:56px;padding-top:32px;border-top:1px solid var(--border-subtle)}
+.prof__name{font-family:var(--font-display);font-weight:300;font-size:72px;line-height:79px;letter-spacing:-.5px;color:var(--text-heading)}
+.prof__cred{font-size:30px;line-height:36px;font-weight:600;color:var(--text-primary)}
+#profile.is-mobile .prof__name{font-size:48px;line-height:58px}#profile.is-mobile .prof__cred{font-size:24px;line-height:29px}
+.prof__sec{display:flex;gap:24px;padding-top:48px;border-top:1px solid var(--border-default)}
 .prof__sec:first-of-type{border-top:0;padding-top:0}
 #profile.is-mobile .prof__sec{flex-direction:column;gap:16px}
-.prof__sec>h3{width:200px;flex:none;font-size:24px;line-height:29px}
+.prof__sec>h3{width:220px;flex:none;font-size:30px;line-height:36px}#profile.is-mobile .prof__sec>h3{width:auto;font-size:24px;line-height:29px}
 .prof__sec--about{flex-direction:column;gap:16px;border-top:0;padding-top:0}
-.prof__sec--about>h3{font-family:var(--font-display);font-weight:300;font-size:40px;line-height:48px;letter-spacing:-.5px;width:auto}
+.prof__sec--about>h3{font-family:var(--font-display);font-weight:300;font-size:48px;line-height:58px;letter-spacing:-.5px;width:auto}
 .prof__body{display:flex;flex-direction:column;gap:24px;flex:1;min-width:0}
-.prof__about{display:flex;flex-direction:column;gap:16px;max-width:760px}
-.prof__grid{display:flex;flex-direction:column;gap:24px;margin:0}
-.prof__f{display:flex;flex-direction:column;gap:6px}
-.prof__f dt{font-size:14px;line-height:20px;font-weight:600;color:var(--text-primary)}
-.prof__f dd{margin:0;font-size:16px;line-height:22px;color:var(--text-heading)}
-.prof__ins{display:flex;flex-direction:column;gap:16px}
-.prof__ins ul{margin:8px 0 0;padding:0;list-style:none;font-size:16px;line-height:22px;color:var(--text-heading)}
-.prof__ins strong{font-size:14px;line-height:20px;font-weight:600}
+.prof__about{display:flex;flex-direction:column;gap:12px;max-width:760px;font-size:20px;line-height:28px}
+.prof__grid{display:flex;flex-wrap:wrap;gap:32px 24px;margin:0}.prof__grid>.prof__f{width:calc(50% - 12px)}.prof__grid>.prof__f.full{width:100%}#profile.is-mobile .prof__grid>.prof__f{width:100%}
+.prof__f{display:flex;flex-direction:column;gap:8px}
+.prof__f dt{font-size:16px;line-height:22px;font-weight:700;color:var(--text-muted)}
+.prof__f dd{margin:0;font-size:20px;line-height:28px;color:var(--text-heading)}
+.prof__ins{display:flex;flex-wrap:wrap;gap:24px}.prof__ins>div{width:calc(50% - 12px);display:flex;flex-direction:column;gap:8px}#profile.is-mobile .prof__ins>div{width:100%}.prof__lead{font-size:18px;line-height:25px;margin:0}.prof__who .small{font-size:16px;line-height:22px;font-weight:600;color:var(--text-primary)}
+.prof__ins ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:20px;line-height:28px;color:var(--text-heading)}
+.prof__ins strong{font-size:16px;line-height:22px;font-weight:700;color:var(--text-muted)}
 .ins-logos{display:flex;flex-wrap:wrap;gap:16px 24px;font-weight:700;color:var(--text-primary);opacity:.8}
 
 /* Landing (Entry — Get started) */
 .steps{display:flex;gap:24px}
 .is-mobile .steps{flex-direction:column;gap:24px}
-.step{flex:1;background:var(--surface-warm-muted);border-radius:var(--radius-xl);padding:24px;display:flex;flex-direction:column;gap:12px}
+.step{flex:1;background:var(--surface-warm-muted);border-radius:var(--radius-xl);padding:24px;display:flex;flex-direction:column;gap:8px}
 .step__n{font-family:var(--font-body);font-weight:600;font-size:36px;line-height:43px;color:var(--text-supporting)}
 .step strong{font-size:24px;line-height:29px;font-weight:600;color:var(--text-heading)}
 .step span.small{font-size:16px;line-height:22px}
@@ -786,22 +786,22 @@ function ProviderCard(p,cta,mode){
   <div class="provider__actions">${any&&cta?cta:''}${Btn('View Profile',`data-do="profile:${p.id}"`)}</div></div></article>`;}
 function openProfile(id){
   const p=PROVIDERS.find(x=>x.id===id), d=$('#profile'), nx=nextSlot(p,null), first=p.n.split(' ')[0];
-  const F=(k,v)=>`<div class="prof__f"><dt>${k}</dt><dd>${v}</dd></div>`;
+  const F=(k,v,c='')=>`<div class="prof__f ${c}"><dt>${k}</dt><dd>${v}</dd></div>`;
   const about=p.about||[`${p.n} ${p.bio}.`,'[Placeholder] More about their background, approach and what to expect in a first session.'];
-  const addr=p.modes.includes('in-person')?F('In-person practice address',`${p.addr}<br><a href="#" data-do="stub:Location page">Learn more about this location →</a>`):'';
+  const addr=p.modes.includes('in-person')?F('In-person practice address',`${p.addr}<br><a href="#" data-do="stub:Location page">Learn more about this location →</a>`,'full'):'';
   const sec=(t,body)=>`<section class="prof__sec"><h3>${t}</h3><div class="prof__body">${body}</div></section>`;
   d.className=(UI.vp==='mobile'||innerWidth<760)?'is-mobile':'';
   d.setAttribute('aria-labelledby','prof-h');
   d.innerHTML=`<div class="prof" data-component="Provider Profile"><button type="button" class="prof__close" data-do="closeProfile" aria-label="Close profile">×</button>
   <div class="prof__header"><div class="prof__who"><h2 class="prof__name" id="prof-h">${p.n}</h2><span class="prof__cred">${p.role}</span><span class="prof__cred">${p.creds}</span>
-   <p class="small" style="margin-top:8px">${nx?`Next available appointment: ${fmtLong(nx.d)}`:'No upcoming availability'}</p>
+   <p class="small" style="margin-top:16px">${nx?`Next available appointment: ${fmtLong(nx.d)}`:'No upcoming availability'}</p>
    ${nx?`<div style="margin-top:16px">${Btn('Book with '+first,`data-do="bookFromProfile:${p.id}"`,'btn--primary')}</div>`:''}</div>
    <div class="prof__photo" role="img" aria-label="Photo of ${p.n}" style="background-image:url(${photoUrl(p.id)})"></div></div>
   <section class="prof__sec prof__sec--about"><h3>About this provider</h3><div class="prof__about">${about.map(t=>`<p>${t}</p>`).join('')}</div></section>
-  ${sec('Specialty',`<dl class="prof__grid">${F('Concerns',p.areas.join(', '))}${F('Life stage',p.aud)}${F('Therapy type',p.therapyType||'Cognitive Behavioral Therapy (CBT)')}${F('Services',p.offers)}</dl>`)}
+  ${sec('Specialty',`<dl class="prof__grid">${F('Concerns',p.areas.join(', '),'full')}${F('Life stage',p.aud)}${F('Therapy type',p.therapyType||'Cognitive Behavioral Therapy (CBT)')}${F('Services',p.offers)}</dl>`)}
   ${sec('Location',`<dl class="prof__grid">${F('Licensed in',p.st.map(s=>ST_FULL[s]).join(', '))}${F('Appointment type',p.modes.map(m=>m==='virtual'?'Virtual':'In-Person').join(', '))}${addr}</dl>`)}
   ${sec('Education and background',`<dl class="prof__grid">${F('Education',p.edu||'[Placeholder] Education details')}${F('Languages spoken',p.lang.join(', '))}</dl>`)}
-  ${sec('Covered insurance',`<p>${p.n} accepts the following insurance plans. Self-pay is also an option.</p><div class="prof__ins">${p.st.map(s=>`<div><strong>${ST_FULL[s]}</strong><ul>${(INS[s]||[]).slice(0,3).map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}</div>`)}
+  ${sec('Covered insurance',`<p class="prof__lead">${p.n} accepts the following insurance plans. Self-pay is also an option.</p><div class="prof__ins">${p.st.map(s=>`<div><strong>${ST_FULL[s]}</strong><ul>${(INS[s]||[]).slice(0,3).map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}</div>`)}
   <div class="btn-row">${Btn('Close','data-do="closeProfile"')}</div></div>`;
   d.showModal();}
 
