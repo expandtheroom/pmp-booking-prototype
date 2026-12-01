@@ -535,6 +535,7 @@ const Banner=(title,body,cls='')=>`<div class="banner ${cls}" data-component="Ba
 const Help=()=>`<p class="small">Need help? Call <a class="help-phone" href="tel:${PHONE}">${PHONE}</a></p>`;
 const Back=()=>S.hist.length?`<button type="button" class="link back" data-do="back">← Back</button>`:'';
 const STEPS=['About you','Your needs','Find a provider','Pick a time','Confirmation'];
+const SwapNote=()=>S.swap?Banner('',`<p>${S.swap} doesn’t offer this service. Let’s match you with someone who does.</p>`):'';
 const Stepper=n=>`<ol class="stepper" data-component="Stepper" aria-label="Progress">${STEPS.map((s,i)=>`<li class="${i<n?'done':i===n?'now':''}" ${i===n?'aria-current="step"':''}><span>${s}</span></li>`).join('')}</ol>`;
 const Header=(title,sub)=>`<div><h1 tabindex="-1" id="h1">${title}</h1>${sub?`<p style="margin-top:8px">${sub}</p>`:''}</div>`;
 
@@ -759,6 +760,7 @@ def('heard','04 How did you hear about us',{step:0,notes:[N('Optional','Question
 def('services','05 Choose a service',{step:1,notes:[
  N('State-based list','Services shown depend on the state derived from the zip code (CT, FL, NJ, NY, TX, all other states).'),
  N('Preselection','If the visitor came from a service page, that service is preselected.'),
+ N('Provider doesn’t offer the service','If the visitor came in through a specific provider and picks a service that provider doesn’t offer, the provider is dropped and the “Ready to be matched?” screen says “[Provider] doesn’t offer this service. Let’s match you with someone who does.” Then the usual matching flow applies.'),
  N('Executive Function Coaching','Available in all states. Links to the consultations calendar (skips insurance).'),
  N('Limited online availability','CT, FL and TX have limited online availability: tell users to call if they don’t see times.'),
  N('Copy','Short service descriptions are placeholder copy for content review.')],render(){
@@ -770,6 +772,10 @@ def('services','05 Choose a service',{step:1,notes:[
  <p class="small">Not in ${stateName()==='your state'?'this state':stateName()}? <button type="button" class="link" data-go="details">Change your zip code</button></p>
  <div class="btn-row">${Btn('Continue','data-do="svcNext"','btn--primary')}</div>${Help()}</div>`}});
 
+function swapCheck(id){ // chosen service differs from the entry-point provider's service: drop the provider, tell the user
+ const who=S.provider||S.interest; S.swap=null;
+ if(who&&id!=='unsure'&&id!==(S.provider?'therapy':who.svc)){S.swap=who.n; S.provider=null; S.interest=null; S.pre=null; S.book=null;}
+}
 const SELF_PAY='I prefer self-pay', NO_PLAN='I don’t see my insurance plan';
 const RATES={
  consult:{t:'Initial Consultation',lines:['Get your questions answered, learn about our services, and get matched with a provider: <strong>$0</strong>'],links:[['Schedule a free consultation →','toSlots:consult']]},
@@ -814,7 +820,7 @@ def('assessment-intro','08 Initial assessment (medication)',{step:2,notes:[N('No
  <div class="btn-row">${Btn('Choose a time','data-do="toSlots:assessment"','btn--primary')}</div>${Help()}</div>`}});
 
 def('ready','09 Ready to be matched?',{step:2,notes:[N('Decision','Ready to get matched? Or free consultation if they still have questions. Or book the next available therapist if they want to book as soon as possible.')],render(){
- return `<div class="col">${Back()}${Stepper(2)}${Header('Ready to get matched with a therapist?','Pick the option that feels right. You can always call us.')}
+ return `<div class="col">${Back()}${Stepper(2)}${Header('Ready to get matched with a therapist?','Pick the option that feels right. You can always call us.')}${SwapNote()}
  ${Opts('ready',[{v:'match',l:'Match me with a therapist',d:'We’ll use your answers to recommend available therapists.'},{v:'next',l:'Book me as soon as possible',d:'I don’t have a provider preference.'},{v:'consult',l:'I still have questions',d:'Book a free informational consultation.'}],null,{aria:'Next step'})}
  <div class="btn-row">${Btn('Continue','data-do="readyNext"','btn--primary')}</div>${Help()}</div>`}});
 
@@ -1036,7 +1042,7 @@ const A={
   if(dob){const a=age(dob); if(!c&&a<18)return go('block-minor'); if(c&&a>=18)return go('block-adult');}
   go('heard'); },
  heardNext(){ if(S.who==='child'&&patientAge()!==null&&patientAge()<5){S.svc='unsure';return go('consult-intro');} go('services'); },
- svcNext(){const id=S.svc||S.service; const ids=BY_STATE[userState()]; if(!id||(!ids.includes(id)&&id!=='unsure')){S.err.svc='Choose a service to continue.';return render();} S.svc=id; if(id==='unsure')return go('consult-intro'); go('services-more');},
+ svcNext(){const id=S.svc||S.service; const ids=BY_STATE[userState()]; if(!id||(!ids.includes(id)&&id!=='unsure')){S.err.svc='Choose a service to continue.';return render();} S.svc=id; swapCheck(id); if(id==='unsure')return go('consult-intro'); go('services-more');},
  moreNext(){ const id=S.svc; go(id==='therapy'||id==='med'?'insurance':'consult-intro'); },
  insPick(v,el){S.ins=el.value; render()},
  insNext(){ if(!S.ins){S.err.ins='Choose an option to continue.';return render();}
@@ -1067,7 +1073,7 @@ const A={
  profile(id){openProfile(id)},
  closeProfile(){$('#profile').close()},
  bookFromProfile(id){$('#profile').close(); A.pickProvider(id)},
- pickProvider(id){S.provider=PROVIDERS.find(p=>p.id===id); S.pre=null; S.book={kind:'therapy',p:S.provider}; S.sel={date:null,time:null,mode:null}; go('slots')},
+ pickProvider(id){S.swap=null; S.provider=PROVIDERS.find(p=>p.id===id); S.pre=null; S.book={kind:'therapy',p:S.provider}; S.sel={date:null,time:null,mode:null}; go('slots')},
  toSlots(kind){S.book=kind==='next'?{kind:'next',p:null}:{kind,p:null}; S.sel={date:null,time:null,mode:null}; S.calMonth=null; go('slots')},
  setMode(m){S.sel.mode=m; S.sel.date=null; S.sel.time=null; render()},
  month(d){const m=S.calMonth; S.calMonth=new Date(m.getFullYear(),m.getMonth()+ +d,1); S._focus=`[data-do="month:${d}"]`; render()},
