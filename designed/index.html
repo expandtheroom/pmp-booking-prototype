@@ -222,13 +222,15 @@ details.why p{padding:8px 0 0;max-width:560px}
 .cal__day.sel{background:var(--surface-cool-neutral-strong);color:#fff;-webkit-text-fill-color:#fff;font-weight:700}
 
 /* Slot picker */
-.slots{display:flex;gap:32px;align-items:flex-start}
+.slots{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
 .is-mobile .slots{flex-direction:column;gap:24px;width:100%}
 .slots__col{display:flex;flex-direction:column;gap:16px;min-width:0}
 .slots__date{width:368px;flex:none}
-.slots__time{flex:1}
-.slots__confirm{width:231px;flex:none}
-.is-mobile .slots__date,.is-mobile .slots__confirm{width:100%}
+.slots__time{flex:0 1 300px}
+.slots__confirm{flex:1 1 260px;max-width:360px}
+.is-mobile .slots__date,.is-mobile .slots__confirm{width:100%;max-width:none;flex:none}
+.is-mobile .slots__time{flex:none;width:100%}
+.is-mobile .slots__col:empty{display:none}
 .slots__times{display:flex;flex-direction:column;gap:16px}
 
 /* Confirm Card (4267:3914) + Rate Card (4254:3973) */
@@ -246,6 +248,7 @@ details.why p{padding:8px 0 0;max-width:560px}
 .price:last-child{border-bottom:0}
 .price .lbl{flex:1;min-width:160px}
 .price .amt{font-weight:600;font-size:20px;line-height:28px;color:var(--text-heading);white-space:nowrap}
+.price .amt s{text-decoration-thickness:2px}
 .price .badge{background:var(--surface-accent-subtle);color:var(--text-accent);font-weight:600;font-size:14px;line-height:20px;padding:4px 12px;border-radius:var(--radius-full);white-space:nowrap}
 .selfpay{display:flex;flex-direction:column;gap:16px}
 .rates-links{display:flex;gap:16px;flex-wrap:wrap}
@@ -362,7 +365,9 @@ dialog h2{padding-right:56px}
 .pg-role{font-size:24px;line-height:36px;font-weight:600;color:var(--text-primary);margin:0}
 .pg-hero__img img,.sbs__m img,.loc-media>img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius-3xl)}
 .pg-hero__img{height:410px}
+.pg-hero__img img{border-radius:var(--radius-3xl) var(--radius-3xl) 240px var(--radius-3xl)}
 .is-mobile .pg-hero__img{height:260px}
+.is-mobile .pg-hero__img img{border-radius:20px 20px 120px 20px}
 .book{border:1px solid var(--text-primary);border-radius:var(--radius-3xl);padding:40px 32px;display:flex;flex-direction:column;gap:16px}
 .book__t{font-family:var(--font-display);font-weight:300;font-size:40px;line-height:48px;letter-spacing:-.5px;color:var(--text-heading)}
 .is-mobile .book{padding:24px 16px}.is-mobile .book__t{font-size:30px;line-height:36px}
@@ -551,6 +556,7 @@ dialog h2{padding-right:56px}
 .frame--scaffold .btn--primary{background:#0096fa;border-color:#0096fa;color:#fff}
 .frame--scaffold :focus-visible{outline-color:#fff}
 
+.landing-help{display:flex;flex-direction:column;gap:16px;margin-top:8px}.landing-help p{margin:0}.landing-help p:first-child{margin-bottom:-12px}
 </style>
 </head>
 <body>
@@ -578,7 +584,7 @@ dialog h2{padding-right:56px}
 /* =====================================================================
    DATA
    ===================================================================== */
-const PHONE='(800) 555-0123';              // placeholder number
+const PHONE='888-310-5437';
 const IN_PERSON_STATES=['NY'];             // board: in-person currently NY only
 const STATE_NAMES={CT:'Connecticut',FL:'Florida',NJ:'New Jersey',NY:'New York',TX:'Texas',OT:'your state'};
 const LIMITED_ONLINE=['CT','FL','TX'];
@@ -587,7 +593,7 @@ const SERVICES=[
  {id:'therapy',l:'Therapy',d:'Meet with a licensed therapist to work through what’s on your mind.'},
  {id:'med',l:'Medication Management & Psychiatry',d:'Start with an assessment and then we’ll develop a tailored treatment plan.'},
  {id:'adhd',l:'ADHD Evaluation',d:'A comprehensive evaluation to understand attention and focus.'},
- {id:'ef',l:'Executive Function Coaching',d:'Build skills for planning, organization and follow-through.'},
+ {id:'ef',l:'Executive Functioning Coaching',d:'Build skills for planning, organization and follow-through.'},
  {id:'parent',l:'Parent Coaching',d:'Practical guidance for parents supporting their child.'},
  {id:'maternal',l:'Maternal Mental Health',d:'Support for moms through every stage of the perinatal journey.'},
  {id:'dbt',l:'DBT Skills Group',d:'A skills-based group for managing intense emotions.'},
@@ -599,7 +605,7 @@ const BY_STATE={
  NY:['therapy','med','adhd','ef','parent','maternal','dbt'],
  TX:['therapy','med','adhd','ef','parent'],
  OT:['ef','parent']};
-const HEARD=['Google/Internet Search','Social Media','Physician/PCP referral','PM Urgent Care','School','Family/friend','Insurance company','Zocdoc','Psychology Today'];
+const HEARD=['Google/internet search','Social media','Physician/PCP referral','PM Pediatric Urgent Care','School','Family/friend','Insurance company','Zocdoc','Psychology Today'];
 const AREAS=['ADHD','Anxiety','Behavioral Issues','Chronic Illness','Depression','Grief & Loss','LGBTQIA+','Maternal & Perinatal','OCD','Parenting','Stress & Burnout','Trauma & PTSD','I’m not sure'];
 const LANGS=['English','Spanish','French','French Creole','Haitian Creole','Portuguese','Tagalog','Urdu'];
 const INS={NY:['Aetna','Affinity by Molina Healthcare','Anthem','Cigna','GHI','Fidelis Care','Healthfirst','Horizon','MVP Healthcare','NYSHIP','Point Comfort Group'],
@@ -657,9 +663,9 @@ const atSel=p=>{const s=selLocs(); return !s.length||s.some(l=>l.loc===p.loc);};
    ===================================================================== */
 const today=new Date(); today.setHours(0,0,0,0);
 const OTHER_PROVIDERS=[ // providers who are not therapists: no booking calendar, we explain how to get started instead
- {id:'nm',n:'Nicole Mavrides',role:'Psychiatrist',creds:'MD',svc:'med',cta:'Book an intake',step:'The first step is an initial assessment. Then we’ll work together to develop a treatment plan that’s right for you.'},
- {id:'np',n:'Priya Nair',role:'Psychiatric Nurse Practitioner',creds:'PMHNP-BC',svc:'med',cta:'Book an intake',step:'The first step is an initial assessment. Then we’ll work together to develop a treatment plan that’s right for you.'},
- {id:'pc',n:'Dana Whitfield',role:'Parent Coach',creds:'MS',svc:'parent',cta:'Book a consultation',step:'The first step is a free consultation. Then we’ll work together to develop a plan that’s right for your family.'}];
+ {id:'nm',n:'Nicole Mavrides',role:'Psychiatrist',creds:'MD',svc:'med',cta:'Book an intake',step:'Your first appointment will be a virtual assessment with a therapist. After the assessment, we’ll consider your preference alongside your clinical needs to determine the best provider match for ongoing care.'},
+ {id:'np',n:'Priya Nair',role:'Psychiatric Nurse Practitioner',creds:'PMHNP-BC',svc:'med',cta:'Book an intake',step:'Your first appointment will be a virtual assessment with a therapist. After the assessment, we’ll consider your preference alongside your clinical needs to determine the best provider match for ongoing care.'},
+ {id:'pc',n:'Dana Whitfield',role:'Parent Coach',creds:'MS',svc:'parent',cta:'Book a consultation',step:'The first step is a free consultation with our team. We’ll discuss the challenges you’re facing, consider your coach preference, determine whether parent coaching aligns with your family’s needs, and help you understand the next steps.'}];
 const blank=()=>({entry:null,provider:null,interest:null,service:null,condition:null,location:null,pre:null,
   who:null,f:{},heard:null,svc:null,ins:null,areas:[],mode:null,gender:null,langs:[],incVirtual:false,
   book:null,locIds:[],sel:{date:null,time:null,mode:null},calMonth:null,err:{},hist:[],screen:'entry',taken:false,takenShown:false,assigned:null});
@@ -705,7 +711,7 @@ function poolOf(book,mode){
   if(book.pool)return book.pool;
   const st=userState();
   if(book.kind==='assessment')return PSYCH.map(p=>({...p,accept:true}));
-  if(book.kind==='consult')return [{id:'consult',n:'Care Navigator',accept:true}];
+  if(book.kind==='consult')return [{id:'consult',n:'Patient Coordinator',accept:true}];
   const okMode=p=>mode!=='in-person'||(p.modes.includes('in-person')&&atSel(p));
   let list=PROVIDERS.filter(p=>p.accept&&p.st.includes(st)&&okMode(p));
   if(!list.length)list=PROVIDERS.filter(p=>p.accept&&okMode(p)); return list;}
@@ -740,8 +746,9 @@ const Back=()=>S.hist.length?`<button type="button" class="link back" data-do="b
 const STEPS=['About you','Your needs','Find a provider','Pick a time','Confirmation'];
 const CHECK='<svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M1 5.2 4.3 8.5 11 1.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const SwapNote=()=>S.swap?Banner('',`<p>${S.swap} doesn’t offer this service. Let’s match you with someone who does.</p>`,'banner--light'):'';
-const Stepper=n=>`<ol class="stepper" data-component="Booking Steps" aria-label="Progress">${STEPS.map((s,i)=>`<li class="${i<n?'done':i===n?'now':''}" ${i===n?'aria-current="step"':''}><span class="mk">${i<n?CHECK:i+1}</span><span>${s}</span></li>`).join('')}</ol>
- <div class="stepper-m" data-component="Booking Steps / Mobile" role="group" aria-label="Progress"><div class="bars" aria-hidden="true">${STEPS.map((s,i)=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div><div class="txt">Step ${n+1} of 5 · ${STEPS[n]}</div></div>`;
+const Stepper=n=>{const idx=STEPS.map((_,i)=>i).filter(i=>!(S.provider&&(!S.flow||S.flow==='provider')&&i===2)); const L=idx.map(i=>STEPS[i]), pos=idx.indexOf(n)<0?idx.indexOf(1):idx.indexOf(n);
+ return `<ol class="stepper" data-component="Booking Steps" aria-label="Progress">${L.map((s,i)=>`<li class="${i<pos?'done':i===pos?'now':''}" ${i===pos?'aria-current="step"':''}><span class="mk">${i<pos?CHECK:i+1}</span><span>${s}</span></li>`).join('')}</ol>
+ <div class="stepper-m" data-component="Booking Steps / Mobile" role="group" aria-label="Progress"><div class="bars" aria-hidden="true">${L.map((s,i)=>`<i class="${i<=pos?'on':''}"></i>`).join('')}</div><div class="txt">Step ${pos+1} of ${L.length} · ${L[pos]}</div></div>`;};
 const Header=(title,sub)=>`<h1 tabindex="-1" id="h1">${title}</h1>${sub?`<p class="lead">${sub}</p>`:''}`;
 
 function Calendar(book){
@@ -770,7 +777,7 @@ function costText(){
  if(b.kind==='consult')return '$0 (free)';
  const covered=!!S.ins&&(INS[userState()]||[]).includes(S.ins);
  if(covered||!S.ins)return 'Pending based on your insurance';
- return S.svc==='med'?'$200 (self-pay)':'$250 (special self-pay rate: $99)';}
+ return '$99';}
 const CostRow=()=>`<div class="detail"><span class="ic">${IC.dollar}</span><span>Cost: ${costText()}</span></div>`;
 const ST_FULL={CT:'Connecticut',FL:'Florida',NJ:'New Jersey',NY:'New York',TX:'Texas'};
 const visitText=p=>p.modes.map(m=>m==='virtual'?'Virtual':'In-person ('+p.loc+')').join(', ');
@@ -840,8 +847,8 @@ function BookPanel(o){ // the real booking component (date picker, times, confir
  return `<section class="book" data-component="Booking"><h2 class="book__t">${o.title}</h2><p class="duration">60 minutes</p>
   ${o.both?`<fieldset aria-label="Appointment type"><div class="inline-radios">${['virtual','in-person'].map(m=>`<label class="radio-inline" data-component="Radio"><input type="radio" name="mode" value="${m}" ${mode===m?'checked':''} data-do="setMode:${m}"><span class="mark"></span>${m==='virtual'?'Virtual':'In-Person'}</label>`).join('')}</div></fieldset>`:`<p class="mode-t">${o.type}</p>`}
   <div class="slots"><div class="slots__col slots__date"><h3>Select Date</h3>${Calendar(b)}</div>
-  <div class="slots__col slots__time"><h3>Select Time</h3><div class="slots__times">${timeCol}</div></div>
-  <div class="slots__col slots__confirm"><h3>${o.confirmTitle||'Confirm Appointment'}</h3>${confirm}</div></div></section>`;}
+  <div class="slots__col slots__time">${d?`<h3>Select Time</h3><div class="slots__times">${timeCol}</div>`:''}</div>
+  <div class="slots__col slots__confirm">${S.sel.time?`<h3>Great, let’s get you scheduled!</h3>${confirm}`:''}</div></div></section>`;}
 
 /* shared sections */
 function ProvCarousel(){return `<section class="sec sec--warm" data-component="ProviderCarousel"><div class="wrap"><div class="sec-head"><div><h2 class="sec-t">More providers you might like</h2><p class="sec-sub">Optional description</p></div>${Btn('See all providers','data-do="stub:All providers"')}</div>
@@ -857,7 +864,7 @@ function SiteFooter(){
  const L=a=>a.map(x=>`<a href="#" data-do="stub:${x}">${x}</a>`).join('');
  const soc={li:'<path d="M4 2h16a2 2 0 012 2v16a2 2 0 01-2 2H4a2 2 0 01-2-2V4a2 2 0 012-2zm2.5 7v9h2.8V9zm1.4-4.2a1.7 1.7 0 100 3.4 1.7 1.7 0 000-3.4zM11 9v9h2.8v-4.7c0-1.3.6-2 1.6-2s1.5.7 1.5 2V18h2.8v-5.3c0-2.4-1.3-3.8-3.2-3.8-1.3 0-2.1.7-2.6 1.4V9z"/>',fb:'<path d="M12 2a10 10 0 00-1.6 19.9V15H7.9v-3h2.5V9.8c0-2.500 1.500-3.900 3.800-3.900 1.100 0 2.200.2 2.200.2v2.500h-1.300c-1.200 0-1.600.8-1.600 1.600V12h2.800l-.4 3h-2.400v6.900A10 10 0 0012 2z"/>',ig:'<path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3zm5 3.500a4.500 4.500 0 110 9 4.500 4.500 0 010-9zm0 2a2.500 2.500 0 100 5 2.500 2.500 0 000-5zm5.200-3.200a1 1 0 110 2 1 1 0 010-2z"/>'};
  return `<footer class="sfoot" data-component="Footer"><div class="wrap"><div class="sfoot__top"><img src="assets/pm-logo-white.svg" alt="PM Mental Health" width="176" height="48"><span>Part of PM Pediatric Care</span></div>
- <div class="sfoot__cols"><div><h4>Our Care</h4>${L(['Therapy','Medication & Psychiatry','Evaluations','Executive Function Coaching','Parent Coaching','DBT Skills Group','Maternal Mental Health','School-Based Services'])}</div>
+ <div class="sfoot__cols"><div><h4>Our Care</h4>${L(['Therapy','Medication & Psychiatry','Evaluations','Executive Functioning Coaching','Parent Coaching','DBT Skills Group','Maternal Mental Health','School-Based Services'])}</div>
  <div><h4>Insurance & Cost</h4><h4 class="gap">Locations</h4></div>
  <div><h4>Resources</h4>${L(['FAQs','Blog','Patient Portal','Pay My Bill','Records Request','Policies & Forms','Contact Us'])}</div>
  <div><h4>About Us</h4>${L(['Our Approach','Why PM Mental Health?','Meet our Provider Team','Meet our Leadership Team','Careers'])}</div>
@@ -895,20 +902,21 @@ def('provider-other-page','00d Provider page: psychiatrist, nurse practitioner, 
  <section class="sec sec--white"><div class="wrap sbs sbs--one"><div class="sbs__t"><h2 class="sec-t">About this provider</h2><p class="lead">[Placeholder] Provider bio and approach.</p></div></div></section>
  ${CTAsec(Btn('Get Started','data-do="otherGo"','btn--primary'))}</div>`}});
 
-def('location-page','00b Location page (entry point)',{step:null,notes:[N('Prototype entry point','Simulates an individual location page (Figma: Individual Location Page). The booking component is in-person only. “Book Appointment” starts the flow with this location remembered and in-person pre-selected.')],render(){
+def('location-page','00b Location page (entry point)',{step:null,notes:[N('Confirm the service at this location','Since not every service is offered at every location, “Book Appointment” opens a “Before you continue” pop-up stating what this location offers (therapy). “Yes, Continue Booking” goes on to the flow; “No, Help Me Find the Right Service” sends them to the beginning of the Get started journey.'),N('Visual design follow-up','The location page needs a visual design pass: the new Services offered block and the reordered sections (booking, then Find us) should be reviewed together for spacing, rhythm and balance. Not addressed in this prototype.'),N('Prototype entry point','Simulates an individual location page (Figma: Individual Location Page). The booking component is in-person only. “Book Appointment” starts the flow with this location remembered and in-person pre-selected.')],render(){
  const L=LOCATION, [street,city]=[L.addr.split(', ')[0],L.addr.split(', ').slice(1).join(', ')], nm=L.name+', '+L.state;
  const hrs=['Sunday: 8:00 AM - 10:00 PM','Monday: 8:00 AM - 10:00 PM','Tuesday: 10:00 AM - 10:00 PM','Wednesday: 10:00 AM - 10:00 PM','Thursday: 10:00 AM - 10:00 PM','Friday: 10:00 AM - 10:00 PM','Saturday: 8:00 AM - 10:00 PM'];
  const addr=`<a class="ln ln--b" href="#" data-do="stub:Directions">${street}<br>${city}</a>`;
  const locs=[['Bensonhurst, NY','1823 86th Street','Brooklyn, NY 11214'],['Commack, NY','6218 Jericho Tpke','Commack, NY 11725'],['Forest Hills, NY','70-20 Austin Street','Forest Hills, NY 11375'],['Mamaroneck, NY','620 East Boston Post Road','Mamaroneck, NY 10543']];
  return `<div class="pg pg--loc" data-component="Location Page">
  <section class="pg-top"><div class="wrap">${Crumbs('Locations',nm)}<h1 id="h1" tabindex="-1" class="pg-name">${nm}</h1>
-  <div class="loc-head"><div class="infocard"><p>${addr}</p><div class="hrs"><p>Hours:</p><ul>${hrs.map(h=>`<li>${h}</li>`).join('')}</ul><p>All times are displayed in EDT</p></div><p><b>Phone:</b> <a class="ln ln--b" href="#" data-do="stub:Call">516-738-5600</a></p><p><b>Note:</b> All mental health related visits are by appointment only, we do not accept walk-ins. Please click below to schedule your visit or give us a call</p></div>
+  <div class="loc-head"><div class="infocard"><p>${addr}</p><div class="hrs"><p><b>Hours:</b></p><ul>${hrs.map(h=>`<li>${h}</li>`).join('')}</ul><p>All times are displayed in EDT</p></div><p><b>Phone:</b> <a class="ln ln--b" href="#" data-do="stub:Call">516-738-5600</a></p><p><b>Note:</b> All mental health related visits are by appointment only, we do not accept walk-ins. Please click below to schedule your visit or give us a call</p></div>
   <div class="loc-media">${PG_IMG('loc-hero','Photo of the '+L.name+' location')}${Ctl(4)}</div></div></div></section>
  <section class="band band--loc" data-component="Decision Band"><div class="wrap">${BookPanel({b:S.book,title:'Book initial assessment at this location',both:false,type:'In-person',addr:L.addr,action:'locationBook'})}</div></section>
+ <section class="sec sec--white" data-component="Find us"><div class="wrap"><h2 class="sec-t">Find us</h2><div class="findus"><div class="infocard infocard--s"><p>${addr}</p><p>Phone: <a class="ln ln--b" href="#" data-do="stub:Call">516-738-5600</a></p></div><div class="map">${PG_IMG('loc-map','Map showing the '+L.name+' location')}</div></div></div></section>
  <section class="sec sec--white"><div class="wrap sbs sbs--one sbs--c"><div class="sbs__t"><h2 class="sec-t">About this location</h2><p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></div></section>
+ <section class="sec sec--light sec--tight" data-component="ServiceGrid"><div class="wrap"><h2 class="sec-t">Services offered at this location</h2><p class="lead">Right now, in-person visits at this location are for therapy. Looking for another service? Many are available virtually.</p><div class="svc"><article>${PG_IMG('svc1','Therapy')}<h3>Therapy</h3><p>${'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.'}</p><p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>${Btn('Learn more about therapy','data-do="stub:Therapy"')}</article></div></div></section>
  <section class="sec sec--light"><div class="wrap sbs sbs--rev"><div class="sbs__m sbs__m--shape">${PG_IMG('loc-side','')}</div><div class="sbs__t"><h2 class="sec-t">A Partnership with Urgent Care</h2><p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>${Btn('Visit '+L.name+' Urgent Care','data-do="stub:Urgent care"')}</div></div></section>
  <section class="sec sec--light"><div class="wrap sbs"><div class="sbs__t"><h2 class="sec-t">Heading 2</h2><p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div><div class="sbs__m sbs__m--shape">${PG_IMG('loc-side2','')}</div></div></section>
- <section class="sec sec--white" data-component="Find us"><div class="wrap"><h2 class="sec-t">Find us</h2><div class="findus"><div class="infocard infocard--s"><p>${addr}</p><p>Phone: <a class="ln ln--b" href="#" data-do="stub:Call">516-738-5600</a></p></div><div class="map">${PG_IMG('loc-map','Map showing the '+L.name+' location')}</div></div></div></section>
  ${ProvCarousel()}
  <section class="sec sec--warm" data-component="LocationCarousel"><div class="wrap"><div class="sec-head"><h2 class="sec-t">Other in-person locations near me</h2><div class="car-ctl"><button type="button" class="circ prev" aria-label="Previous" data-do="stub:Carousel"></button><button type="button" class="circ next" aria-label="Next" data-do="stub:Carousel"></button></div></div>
   <div class="lgrid">${locs.map(l=>`<article class="lcard"><h3>${l[0]}</h3><p><a class="ln ln--b" href="#" data-do="stub:Directions">${l[1]}<br>${l[2]}</a></p><p class="ph">Phone: <a class="ln ln--b" href="#" data-do="stub:Call">516-738-5600</a></p>${Btn('View location','data-do="stub:Location page"')}</article>`).join('')}</div>
@@ -943,7 +951,7 @@ def('service-page','00c Service / condition page (entry point)',{step:null,notes
 
 def('landing','01 Get started landing',{step:0,notes:[
  N('Remembered context','Provider + appointment type + day/time, selected service or condition (one or the other), or location is remembered from the entry point and shown here as a reminder chip.'),
- N('Secondary messaging','“Already a current patient? Log in to the patient portal to manage your appointments.”'),
+ N('Existing patients','Current patients can’t manage appointments in the patient portal, so the page shows “Already a patient? Call [phone]” with a short explanation, a pointer for new patients, and the 988 crisis line. This block is on the first page of every booking entry point. All other screens keep the one-line “Need help? Call [phone].”'),
  N('Phone number','Clear phone number on every page for anyone who wants to call (Diana).')],render(){
  let ctx='';
  const saved=t=>Banner('',`<p>We saved your selection: ${t.replace(/<\/?strong>/g,'')}</p>`);
@@ -953,13 +961,13 @@ def('landing','01 Get started landing',{step:0,notes:[
  else if(S.service)ctx=saved(`Interested in <strong>${SERVICES.find(s=>s.id===S.service).l}</strong>`);
  else if(S.location)ctx=saved(`Booking at our <strong>${S.location.name}</strong> location · ${S.location.addr}${S.pre&&S.pre.date?` · ${fmtShort(S.pre.date)} at ${S.pre.time}`:''}`);
  return `<div class="col col--wide">${Header('Let’s get you scheduled','It takes about 3 minutes. Here’s what to expect.')}${ctx}
- <div class="steps">${[['A little about you','We’ll begin with a few questions about who this appointment is for.'],['Find the right fit','We’ll help match you with the options that fit your needs.'],['Choose a time','Select an appointment that works for your schedule.'],['Review & confirm','Review your information and complete a few final details.']].map((s,i)=>`<div class="step" data-component="Step Card"><span class="step__n">${i+1}</span><strong>${s[0]}</strong><span class="small">${s[1]}</span></div>`).join('')}</div>
+ <div class="steps">${[['A little about you','We’ll begin with a few questions about who this appointment is for.'],['Find the right fit','We’ll help match you with the options that fit your needs.'],['Choose a time','Select an appointment that works for your schedule.'],['Review & confirm','Review your information and complete a few final details.']].filter((_,i)=>!(i===1&&(S.provider||S.interest))&&!(i===2&&S.provider)).map((s,i)=>`<div class="step" data-component="Step Card"><span class="step__n">${i+1}</span><strong>${s[0]}</strong><span class="small">${s[1]}</span></div>`).join('')}</div>
  <div class="btn-row">${Btn('Get started','data-go="who"','btn--primary')}</div>
- <p>Already a current patient? <a href="#" data-do="portal">Log in to the patient portal</a> to manage your appointments.</p>${Help()}</div>`}});
+ <div class="landing-help" data-component="Existing patient note"><p><strong>Already a patient? Call <a href="tel:${PHONE}">${PHONE}</a>.</strong></p><p>Current patients should call our team for appointment changes, questions, or scheduling assistance.</p><p><strong>New to our practice?</strong> Continue with online booking above.</p><p><strong>If you or someone you know is having a mental health crisis or is at risk of harming themselves or someone else, call 988 or visit <a href="https://988lifeline.org" target="_blank" rel="noopener">988lifeline.org</a>.</strong></p></div></div>`}});
 
-def('who','02 Who is this for',{step:0,notes:[N('Branching','“My patient” redirects to the refer-a-patient booking form. “Myself” and “My child” lead to different contact forms.')],render(){
+def('who','02 Who is this for',{step:0,notes:[N('Branching','“My patient or student” redirects to the refer-a-patient booking form. “Myself” and “My child” lead to different contact forms.')],render(){
  return `<div class="col">${Back()}${Stepper(0)}${Header('Who are you seeking care for?')}
- ${Opts('who',[{v:'self',l:'Myself'},{v:'child',l:'My child'},{v:'patient',l:'My patient',d:'For healthcare professionals referring a patient'}],S.who,{aria:'Who are you seeking care for'})}
+ ${Opts('who',[{v:'self',l:'Myself'},{v:'child',l:'My child'},{v:'patient',l:'My patient or student',d:'For healthcare professionals and school partners'}],S.who,{aria:'Who are you seeking care for'})}
  <div class="btn-row">${Btn('Continue','data-do="whoNext"','btn--primary')}</div>${S.err.who?`<div class="err" role="alert">${S.err.who}</div>`:''}${Help()}</div>`}});
 
 def('referral','02b Refer a patient (redirect)',{step:0,notes:[N('Redirect','Leaves this flow for the existing refer-a-patient booking form.')],render(){
@@ -968,6 +976,7 @@ def('referral','02b Refer a patient (redirect)',{step:0,notes:[N('Redirect','Lea
 
 def('details','03 Your details',{step:0,notes:[
  N('Variants','Self: your name, DOB, sex assigned at birth (with “Why do we need this?”), pronouns (optional), email, phone, zip. Child: “Your details” (parent/guardian name, relation to patient, email, phone, zip) followed by “Your child’s details” (name, DOB, sex assigned at birth, pronouns).'),
+ N('Legal name and nickname','Names are labeled “legal first name” and “legal last name” (the parent/guardian’s and, on the child version, “Child’s legal first/last name”). An optional “Nickname” field asks what name the patient goes by. Nickname hint copy is a placeholder.'),
  N('Phone number','Phone often causes drop-off. Open question: is this the best place to collect it? Opt-in messaging (2 separate checkboxes: appointment texts and marketing texts) is needed somewhere in the workflow, but doesn’t have to live here. Copy to come.'),
  N('Booking on behalf of someone else','Collect parent/guardian name, phone and email as well as the patient’s name, DOB and zip.'),
  N('Relation to patient','Dropdown on the “my child” version only. Options: Parent, Grandparent, Guardian, Relative, Friend, Other.'),
@@ -979,10 +988,11 @@ def('details','03 Your details',{step:0,notes:[
  ${Field('Zip code','zip',{im:'numeric',ac:'postal-code',hint:'We use this to show you the services available in your area.'})}`;
  return `<div class="col">${Back()}${Stepper(0)}${Header(c?'A little about you & your child':'A little about you')}
  <form id="form" novalidate class="col" style="padding:0;max-width:none">
- ${c?`<h2>Your details</h2><div class="row2">${Field('Your first name','gFirst',{ac:'given-name'})}${Field('Your last name','gLast',{ac:'family-name'})}</div>${Select('Relation to patient','relation',['Parent','Grandparent','Guardian','Relative','Friend','Other'])}`:''}
+ ${c?`<h2>Your details</h2><div class="row2">${Field('Legal first name','gFirst',{ac:'given-name'})}${Field('Legal last name','gLast',{ac:'family-name'})}</div>${Select('Relation to patient','relation',['Parent','Grandparent','Guardian','Relative','Friend','Other'])}`:''}
  ${c?contact:''}
  ${c?'<h2>Your child’s details</h2>':''}
- <div class="row2">${Field(c?'Child’s first name':'First name','first',{ac:c?'off':'given-name'})}${Field(c?'Child’s last name':'Last name','last',{ac:c?'off':'family-name'})}</div>
+ <div class="row2">${Field(c?'Child’s legal first name':'Legal first name','first',{ac:c?'off':'given-name'})}${Field(c?'Child’s legal last name':'Legal last name','last',{ac:c?'off':'family-name'})}</div>
+ ${Field(c?'Child’s nickname':'Nickname','nick',{opt:true,ac:'nickname',hint:c?'The name they go by, if different from their legal name.':'The name you go by, if different from your legal name.'})}
  ${Field(c?'Child’s date of birth':'Date of birth','dob',{ph:'MM/DD/YYYY',im:'numeric',hint:'Format: MM/DD/YYYY'})}
  <div>${Select('Sex assigned at birth','sex',['Female','Male','Prefer not to say'])}<details class="why" style="margin-top:6px"><summary>Why do we need this?</summary><p>[Placeholder] Some clinical assessments and insurance claims rely on sex assigned at birth. Needs clinical/legal review.</p></details></div>
  ${Select('Preferred pronouns','pron',['she/her','he/him','they/them','Other','Prefer not to say'],{opt:true})}
@@ -1007,7 +1017,7 @@ def('services','05 Choose a service',{step:1,notes:[
  N('State-based list','Services shown depend on the state derived from the zip code (CT, FL, NJ, NY, TX, all other states).'),
  N('Preselection','If the visitor came from a service page, that service is preselected.'),
  N('Provider doesn’t offer the service','If the visitor came in through a specific provider and picks a service that provider doesn’t offer, the provider is dropped and the “Ready to get matched with a therapist?” screen says “[Provider] doesn’t offer this service. Let’s match you with someone who does.” Then the usual matching flow applies.'),
- N('Executive Function Coaching','Available in all states. Links to the consultations calendar (skips insurance).'),
+ N('Executive Functioning Coaching','Available in all states. Links to the consultations calendar (skips insurance).'),
  N('Limited online availability','CT, FL and TX have limited online availability: tell users to call if they don’t see times.'),
  N('Copy','Short service descriptions are placeholder copy for content review.')],render(){
  const st=userState(), ids=[...BY_STATE[st],'unsure'];
@@ -1026,7 +1036,7 @@ const SELF_PAY='I prefer self-pay', NO_PLAN='I don’t see my insurance plan';
 const RATES={
  consult:{t:'Initial Consultation',lines:['Get your questions answered, learn about our services, and get matched with a provider: <strong>$0</strong>'],links:[['Schedule a free consultation →','toSlots:consult']]},
  therapy:{t:'Therapy',lines:['Initial Assessment: <strong>$250</strong> (special self-pay rate: $99)','Individual or family therapy: <strong>$130</strong>','Group therapy: <strong>$75</strong>'],links:[['Learn more about therapy →','stub:Therapy page']]},
- med:{t:'Medication management',lines:['Initial Assessment: <strong>$200</strong>','Follow-up visit: <strong>$75</strong>'],links:[['Learn more about medication management →','stub:Medication management page']]},
+ med:{t:'Medication management',lines:['Initial Assessment: <strong>$250</strong> (special self-pay rate: $99)','Medication management initial visit: <strong>$300</strong>','Medication management follow-up visit: <strong>$200</strong>'],links:[['Learn more about medication management →','stub:Medication management page']]},
  coaching:{t:'Coaching',lines:['Initial Assessment: <strong>$150</strong>','60-minute follow up visit: <strong>$150</strong>','30-minute follow up visit (Parent Coaching only): <strong>$75</strong>'],links:[['Parent Coaching →','stub:Parent coaching page'],['Executive Functioning Coaching →','stub:Executive functioning coaching page']]}};
 const rateKey=id=>id==='therapy'?'therapy':id==='med'?'med':['ef','parent'].includes(id)?'coaching':null;
 function SelfPayRates(svc){
@@ -1034,7 +1044,7 @@ function SelfPayRates(svc){
  const r=RATES[k];
  const rows=r.lines.map(l=>{const n=l.indexOf(': ');const lab=l.slice(0,n); let amt=l.slice(n+2); let badge='';
   const m=amt.match(/\s*\((special self-pay rate: \$\d+)\)/i); if(m){badge=m[1].charAt(0).toUpperCase()+m[1].slice(1); amt=amt.replace(m[0],'');}
-  return `<div class="price"><span class="lbl">${lab}</span>${badge?`<span class="badge">${badge}</span>`:''}<span class="amt">${amt.replace(/<\/?strong>/g,'')}</span></div>`;}).join('');
+  return `<div class="price"><span class="lbl">${lab}</span>${badge?`<span class="badge">${badge}</span>`:''}<span class="amt">${badge?`<s>${amt.replace(/<\/?strong>/g,'')}</s>`:amt.replace(/<\/?strong>/g,'')}</span></div>`;}).join('');
  return `<section class="selfpay rates-card" data-component="Rate Card" aria-label="Self pay rates"><h3>${r.t} self-pay rates</h3><div>${rows}</div></section>`;}
 
 def('services-more','05b Other services of interest (optional)',{step:1,notes:[N('Optional','Open text question shown after the service is chosen. “optional” sits in small italics at the end of the headline. It can be left blank and the visitor continues either way.'),N('Skipped for “I’m not sure”','If the visitor chose “I’m not sure”, this question is skipped and they go straight to the free consultation, since that is already the next step for anyone who is unsure.'),N('Why we ask','Lets the care team see other services the visitor wants to explore, so they can follow up even if the visitor books one service first.'),N('Copy','Question wording is final. Character limit and where the answer is stored are open questions for development.')],render(){
@@ -1054,15 +1064,16 @@ def('insurance','06 Check your insurance',{step:1,notes:[N('Insurance checker','
  <div aria-live="polite">${msg}</div>${rates}
  <div class="btn-row">${Btn('Continue','data-do="insNext"','btn--primary')}</div>${S.err.ins?`<div class="err" role="alert">${S.err.ins}</div>`:''}${Help()}</div>`}});
 
-def('consult-intro','07 Free consultation',{step:2,notes:[N('Who lands here','Coaching, ADHD evaluation, DBT, maternal health, “I’m not sure”, and children 4 and younger.')],render(){
+const CONSULT_COPY={'adhd': 'The first step is a free consultation with our team. We’ll discuss your concerns, determine whether an ADHD evaluation is the right fit, and help you understand the evaluation process and next steps.', 'ef': 'The first step is a free consultation with our team. We’ll discuss your goals, determine whether executive functioning coaching is the right fit, and help you understand the coaching process and next steps.', 'parent': 'The first step is a free consultation with our team. We’ll discuss the challenges you’re facing, determine whether parent coaching aligns with your family’s needs, and help you understand the coaching process and next steps.', 'maternal': 'The first step is a free consultation with our team. We’ll discuss the support you’re looking for, answer your questions, and determine whether our maternal mental health services are the right fit for you.', 'dbt': 'The first step is a free consultation with our team. We’ll discuss your needs, determine whether our DBT Skills Group is the right fit, and help you understand what to expect from the program and next steps.'};
+def('consult-intro','07 Free consultation',{step:2,notes:[N('Tailored blue box','The headline stays the same for all. The blue box copy is tailored to the service: ADHD evaluation, Executive Functioning Coaching, Parent Coaching, Maternal Mental Health and DBT Skills Group. “I’m not sure” keeps the general copy.'),N('Who lands here','Coaching, ADHD evaluation, DBT, maternal health, “I’m not sure”, and children 4 and younger.')],render(){
  const young=patientAge()!==null&&patientAge()<5&&S.who==='child';
  return `<div class="col">${Back()}${Stepper(2)}${Header('Schedule a free informational consultation')}
- ${Banner('',`<p>We’re here to help. During your free informational consultation, you can get answers to your questions, discuss your needs with our team, and learn more about the programs, services, and pricing options available to you.</p>${young?'<p class="small">[Placeholder] For children 4 and younger, we start with a consultation so we can guide you to the right support.</p>':''}`)}
+ ${Banner('',`<p>${CONSULT_COPY[S.svc]||'We’re here to help. During your free informational consultation, you can get answers to your questions, discuss your needs with our team, and learn more about the programs, services, and pricing options available to you.'}</p>${young?'<p class="small">[Placeholder] For children 4 and younger, we start with a consultation so we can guide you to the right support.</p>':''}`)}
  <div class="btn-row">${Btn('Choose a time','data-do="toSlots:consult"','btn--primary')}</div>${Help()}</div>`}});
 
-def('assessment-intro','08 Initial assessment (medication)',{step:2,notes:[N('No provider choice','For Medication & Psychiatry we book an assessment, not a specific provider. Times come from all assessing providers; the user is booked with whoever fits the slot.')],render(){
+def('assessment-intro','08 Initial assessment (medication)',{step:2,notes:[N('Provider preference','If they came from a specific provider’s page, the blue box also says we’ve noted their preference for that provider (not a guarantee).'),N('No provider choice','For Medication & Psychiatry we book an assessment, not a specific provider. Times come from all assessing providers; the user is booked with whoever fits the slot.')],render(){
  return `<div class="col">${Back()}${Stepper(2)}${Header('Start with an initial assessment')}
- ${Banner('',`<p>[Message about getting an initial assessment followed by matching with a doctor] You’ll meet with one of our psychiatric providers for an assessment. After your visit, we’ll match you with the provider who’s the best fit for ongoing care.</p>`)}
+ ${Banner('',`<p>Your first appointment will be a virtual assessment with a therapist. Based on your needs, goals, and preferences, we’ll then match you with the provider who is the best fit for your ongoing care.</p>${(S.interest||S.provider)?`<p>We’ve noted that you’d like to meet with <strong>${(S.interest||S.provider).n}</strong>. We’ll take your preference into account when we match you.</p>`:''}`)}
  <div class="btn-row">${Btn('Choose a time','data-do="toSlots:assessment"','btn--primary')}</div>${Help()}</div>`}});
 
 def('ready','09 Ready to be matched?',{step:2,notes:[N('Decision','Ready to get matched? Or free consultation if they still have questions. Or book the next available therapist if they want to book as soon as possible.')],render(){
@@ -1077,16 +1088,15 @@ def('alt','10 Provider unavailable',{step:2,notes:[N('Fallbacks','Shown when the
  <div class="col" style="padding:0;max-width:none">${alts.map(a=>ProviderCard(a,Btn('Book with '+a.n.split(' ')[0],`data-do="pickProvider:${a.id}"`,'btn--primary'),null)).join('')||Banner('',`<p>No exact matches. ${Help()}</p>`)}</div>
  <div class="btn-row">${Btn('See other options','data-go="ready"')}</div>${Help()}</div>`}});
 
-def('m-areas','11 Match: areas of help',{step:2,notes:[N('Preselection','If they came from a condition page, that condition is preselected. Filters from the provider directory are NOT carried through.'),N('Multi-select','Options per the board; “I’m not sure” included.')],render(){
+def('m-areas','11 Match: areas of help',{step:2,notes:[N('Keep this screen (pushback)','Feedback was that the service/condition journey should skip this question since we already know one concern. We recommend keeping it: the preselected condition is only one of their concerns, and they may have others they haven’t selected yet. Their answers also feed the provider match.'),N('Provider already chosen','If they came in with a provider selected, they still answer this question (type of support), then go straight to that provider’s calendar. The other matching questions are skipped.'),N('Preselection','If they came from a condition page, that condition is preselected. Filters from the provider directory are NOT carried through.'),N('Multi-select','Options per the board; “I’m not sure” included.')],render(){
  const val=S.areas; return `<div class="col">${Back()}${Stepper(2)}${Header('What would you like support with?','Select all that apply.')}
  ${Opts('areas',AREAS.map(a=>({v:a,l:a})),val,{aria:'Areas of help',grid:true})}
  <div class="btn-row">${Btn('Continue','data-do="areasNext"','btn--primary')}</div>${Help()}</div>`}});
-def('m-mode','12 Match: how to meet',{step:2,notes:[N('State rule','Only shown in states that offer in-person (currently NY). Include messaging that in-person is limited.'),N('Location entry','If they came from “Book at this location”, in-person is preselected with the address of that practice.')],render(){
+def('m-mode','12 Match: how to meet',{step:2,notes:[N('State rule','Only shown in states that offer in-person (currently NY). The “in-person is limited” message now lives on the in-person calendar page instead, so it doesn’t put people off choosing in-person.'),N('Location entry','If they came from “Book at this location”, in-person is preselected with the address of that practice.')],render(){
  const loc=S.location;
  return `<div class="col">${Back()}${Stepper(2)}${Header('How do you want to meet your therapist?')}
  ${loc?Banner('',`<p>You chose our <strong>${loc.name}</strong> location: ${loc.addr}</p>`,'banner--light'):''}
  ${Opts('mode',[{v:'in-person',l:'In-person'},{v:'virtual',l:'Virtual'},{v:'any',l:'No preference'}],S.mode,{aria:'Appointment type'})}
- ${Banner('','<p class="small">In-person appointments are limited. Virtual visits usually offer more availability.</p>','banner--light')}
  <div class="btn-row">${Btn('Continue','data-do="modeNext"','btn--primary')}</div>${Help()}</div>`}});
 def('m-location','12b Match: choose a location',{step:2,notes:[
  N('In-person only','Shown after choosing In-person. Lists practice locations within 30 miles of the zip code they entered, nearest first. Multi-select: therapists are pulled from every location they select.'),
@@ -1152,10 +1162,11 @@ def('results','15 Recommended therapists',{step:2,notes:[
  <div class="btn-row">${Btn('Book a free consultation','data-do="toSlots:consult"')}</div></div>`}});
 
 def('slots','16 Pick a time',{step:3,notes:[
+ N('In-person availability note','On the in-person calendar: “Looking for other appointment times? Explore virtual appointment availability or call the phone number.” The virtual link switches to virtual times when the provider offers both.'),
  N('Appointment type','Show the Virtual / In-person selector only if the provider does both, otherwise just text. If both exist, only show appointments for the selected option.'),
  N('API-driven (ECW)','Times come from the API; a booking is created through the API. For consultations, open question: integrate the HubSpot meeting scheduler API or keep it a separate embed?'),
  N('Cost','Shown on the confirm card and changes with the service and how they’re paying. Free consultation: $0. Therapy or medication through insurance: “Pending based on your insurance”. Self-pay (including “I don’t see my insurance plan”): the self-pay rate for the service. Rates come from the Self Pay Rates wireframe.'),
- N('Same-day','Same-day availability is only available via form / phone.'),
+ N('Need other times','Same-day visits are not offered through a form, so the note only points to the phone line. On the in-person calendar the “Looking for other appointment times?” note covers this.'),
  N('Time no longer available','If the selected time is gone we offer alternatives. Use the toolbar toggle to simulate it.'),
  N('Limited availability states','CT, FL and TX have limited online availability: message to call for more options.')],render(){
  const b=S.book, st=userState();
@@ -1163,7 +1174,7 @@ def('slots','16 Pick a time',{step:3,notes:[
  if(!S.sel.mode)S.sel.mode=b.p?(!b.p.modes.includes('virtual')?'in-person':(S.mode==='in-person'&&b.p.modes.includes('in-person')&&inPersonOK()?'in-person':'virtual')):(b.kind==='next'&&S.mode==='in-person'&&inPersonOK()?'in-person':'virtual');
  const mode=S.sel.mode, d=S.sel.date;
  const title=b.kind==='consult'?'Book a free informational consultation':b.kind==='assessment'?'Book initial assessment':b.p?`Book initial assessment with ${b.p.n}`:'Book initial assessment with the next available therapist';
- const mins=b.kind==='consult'?30:60;
+ const mins=b.kind==='consult'?20:60;
  const slots=d?daySlots(b,d,mode):[];
  const groups=[['Morning',t=>t.includes('AM')],['Afternoon',t=>t.includes('PM')&&parseInt(t)!==6&&parseInt(t)!==7||parseInt(t)===12],['Evening',t=>t.includes('PM')&&(parseInt(t)===6||parseInt(t)===7)]];
  const timeCol=d?groups.map(([g,f])=>{const ts=slots.filter(([t])=>f(t));return ts.length?`<div><div class="period">${g}</div><div class="pills">${ts.map(([t])=>`<button type="button" class="pill" data-component="Pill" data-do="pickTime:${t}" data-key="t${t.replace(/\W/g,'')}" aria-pressed="${S.sel.time===t}">${t}</button>`).join('')}</div></div>`:''}).join(''):`<p class="small">Choose a date to see available times.</p>`;
@@ -1178,21 +1189,22 @@ def('slots','16 Pick a time',{step:3,notes:[
  ${both?`<fieldset aria-label="Appointment type"><div class="inline-radios">${['virtual','in-person'].map(m=>`<label class="radio-inline" data-component="Radio"><input type="radio" name="mode" value="${m}" ${mode===m?'checked':''} data-do="setMode:${m}"><span class="mark"></span>${m==='virtual'?'Virtual':'In-Person'}</label>`).join('')}</div></fieldset>`:`<p class="mode-t">${mode==='in-person'?'In-person':'Virtual'}</p>`}
  ${preNote}${LIMITED_ONLINE.includes(st)?Banner('Online availability is limited in '+stateName(),`<p>If you don’t see a time that works, please call us at <a href="tel:${PHONE}">${PHONE}</a> for more options.</p>`):''}
  <div class="slots"><div class="slots__col slots__date"><h3>Select Date</h3>${Calendar(b)}</div>
- <div class="slots__col slots__time"><h3>Select Time</h3><div class="slots__times">${timeCol}</div></div>
- <div class="slots__col slots__confirm"><h3>Confirm Appointment</h3>${confirm}</div></div>
- <p>Need a same-day appointment? Same-day visits are only available by phone or form: <a href="tel:${PHONE}">${PHONE}</a>.</p></div>`}});
+ <div class="slots__col slots__time">${d?`<h3>Select Time</h3><div class="slots__times">${timeCol}</div>`:''}</div>
+ <div class="slots__col slots__confirm">${S.sel.time?`<h3>Confirm Appointment</h3>${confirm}`:''}</div></div>
+ ${mode==='in-person'?`<p>Looking for other appointment times? ${both?'<button type="button" class="link" data-do="setMode:virtual">Explore virtual appointment availability</button>':'Explore virtual appointment availability'} or call <a href="tel:${PHONE}">${PHONE}</a>.</p>`:''}
+ ${mode!=='in-person'?`<p>Looking for other appointment times or need help booking? Call <a href="tel:${PHONE}">${PHONE}</a>.</p>`:''}</div>`}});
 
 def('confirm','17 Confirmation and next steps',{step:4,notes:[N('Registration caveat','For therapy and medication visits, the visit is only confirmed once registration is completed, including insurance. Registration next steps are sent by email, so there is no registration button on this page.'),N('Free consultations','No registration step is needed for a free consultation, so the registration messaging is not shown.'),N('API','Confirmation shown after a successful API response.'),N('Virtual vs in-person copy','Next step 3 changes by visit type. Virtual: “Check your email for your appointment details and link to join your virtual session. If you have any questions, call us at XXX-XXX-XXXX.” In-person: “We’re located inside PM Pediatric Urgent Care. Plan to arrive 10-15 minutes early so you have time to check in before your appointment.”')],render(){
  const b=S.book, d=S.sel.date, mode=S.sel.mode, p=S.assigned, consult=b.kind==='consult', email=esc(S.f.email||'your email');
- const who=b.kind==='consult'?'a Care Navigator':p?`${p.n}${p.c?', '+p.c:''}`:'your provider';
+ const who=b.kind==='consult'?'a Patient Coordinator':p?`${p.n}${p.c?', '+p.c:''}`:'your provider';
  const loc=mode==='in-person'?(b.p?.addr||p?.addr||selLocs()[0]?.addr||S.location?.addr):null;
- const head=consult?Header('Your free consultation is booked','We’ve sent the details to your email.'):Header('Your appointment is reserved',`We’ll email the registration next steps to ${email}.`);
- const caveat=consult?'':Banner('Your visit isn’t confirmed yet',`<p>Your visit will be confirmed when you complete registration, including your insurance information. We’ll send the registration next steps by email.</p>`,'banner--warn');
+ const head=consult?Header('Your free consultation is booked','We’ve sent the details to your email.'):Header('Your appointment is reserved');
+ const caveat=consult?'':Banner('Your visit is not confirmed until registration is complete',`<p>We’ll send your registration forms by email. Your appointment will be confirmed once you complete registration, including insurance information (if applicable).</p>`,'banner--warn');
  const steps=consult?['Check your inbox: You’ll receive a confirmation email with your appointment details and the link to join your virtual consultation.','Watch for reminders: We’ll send appointment reminders by email and text. If you have any questions before your visit, we’re here to help.']:['Check your inbox: You’ll receive a confirmation email with your appointment details.','Watch for reminders: We’ll send appointment reminders by email and text. If you have any questions before your visit, we’re here to help.',loc?'We’re located inside PM Pediatric Urgent Care. Plan to arrive 10-15 minutes early so you have time to check in before your appointment.':'Check your email for your appointment details and link to join your virtual session. If you have any questions, call us at XXX-XXX-XXXX.'];
  return `<div class="col">${Stepper(4)}${head}
  ${caveat}
  <div class="confirm" data-component="Confirm Card"><strong>${b.kind==='consult'?'Free Informational Consultation':'Initial Assessment'} with ${who}</strong>
- <div class="detail"><span class="ic">${IC.cal}</span>${fmtLong(d)}</div><div class="detail"><span class="ic">${IC.clock}</span>${S.sel.time} · ${b.kind==='consult'?30:60} Minutes</div><div class="detail"><span class="ic">${IC.pin}</span>${loc?`<u>${loc}</u>`:'Virtual'}</div>${CostRow()}</div>
+ <div class="detail"><span class="ic">${IC.cal}</span>${fmtLong(d)}</div><div class="detail"><span class="ic">${IC.clock}</span>${S.sel.time} · ${b.kind==='consult'?20:60} Minutes</div><div class="detail"><span class="ic">${IC.pin}</span>${loc?`<u>${loc}</u>`:'Virtual'}</div>${CostRow()}</div>
  <div class="btn-row">${Btn('Add to calendar','data-do="stub:Calendar file"')}</div>
  <h2>Next steps</h2><ol class="next-steps">${steps.map(s=>`<li>${s}</li>`).join('')}</ol>
  <p>Need to change something? Call <a href="tel:${PHONE}">${PHONE}</a>.</p></div>`}});
@@ -1245,7 +1257,7 @@ const A={
  serviceGo(){go('landing')},
  startOther(id){S=blank(); S.entry='provider-other'; S.interest=OTHER_PROVIDERS.find(x=>x.id===id); go('provider-other-page')},
  otherGo(){S.service=S.interest.svc; go('landing')},
- locationBook(){S.pre={mode:'in-person',date:S.sel.date,time:S.sel.time}; go('landing')},
+ locationBook(){ if(S.sel&&S.sel.time) return showLocConfirm(); S.pre={mode:'in-person',date:S.sel.date,time:S.sel.time}; go('landing')},
  providerBook(){S.pre={mode:S.sel.mode,date:S.sel.date,time:S.sel.time}; go('landing')},
  start(kind){const pg=kind==='provider'||kind==='location'||kind==='service'; S=blank(); S.entry=kind;
   if(kind==='provider'){S.provider=PROVIDERS[0]; S.pre=null; S.book={kind:'therapy',p:S.provider}; S.sel={date:null,time:null,mode:'virtual'}; S.calMonth=null;}
@@ -1255,8 +1267,8 @@ const A={
  whoNext(){ if(!S.who){S.err.who='Choose one to continue.';return render();} go(S.who==='patient'?'referral':'details'); },
  switchWho(w){S.who=w; go('details')},
  detailsNext(){const f=S.f,e={},c=S.who==='child';
-  if(c){if(!req(f.gFirst))e.gFirst='Enter your first name.'; if(!req(f.gLast))e.gLast='Enter your last name.'; if(!req(f.relation))e.relation='Please enter a valid value';}
-  if(!req(f.first))e.first=c?'Enter your child’s first name.':'Enter your first name.'; if(!req(f.last))e.last=c?'Enter your child’s last name.':'Enter your last name.';
+  if(c){if(!req(f.gFirst))e.gFirst='Enter your legal first name.'; if(!req(f.gLast))e.gLast='Enter your legal last name.'; if(!req(f.relation))e.relation='Please enter a valid value';}
+  if(!req(f.first))e.first=c?'Enter your child’s legal first name.':'Enter your legal first name.'; if(!req(f.last))e.last=c?'Enter your child’s legal last name.':'Enter your legal last name.';
   const dob=parseDob(f.dob); if(!req(f.dob))e.dob='Enter a date of birth.'; else if(!dob)e.dob='Enter a valid date as MM/DD/YYYY.';
   if(!req(f.sex))e.sex='Please enter a valid value';
   if(!/^\S+@\S+\.\S+$/.test(f.email||''))e.email='Enter a valid email address, like name@example.com.';
@@ -1272,13 +1284,13 @@ const A={
  insNext(){ if(!S.ins){S.err.ins='Choose an option to continue.';return render();}
   if(S.svc==='med')return go('assessment-intro');
   if(S.provider){ if(!S.provider.st.includes(userState())){S._altReason='state';return go('alt');} if(!S.provider.accept){S._altReason='avail';return go('alt');}
-    S.book={kind:'therapy',p:S.provider}; S.sel={date:null,time:null,mode:null}; applyPre(); return go('slots');}
+    S.book={kind:'therapy',p:S.provider}; S.sel={date:null,time:null,mode:null}; S.flow='provider'; if(S.condition&&!S.areas.length)S.areas=[S.condition]; return go('m-areas');}
   go('ready'); },
  readyNext(){const v=S.ready; if(!v){S.err.r='x';return;}
   S.flow=v;
   if(v==='match'){ if(S.condition&&!S.areas.length)S.areas=[S.condition]; return go('m-areas');} if(v==='consult')return A.toSlots('consult');
   if(inPersonOK())return go('m-mode'); S.mode='virtual'; A.toSlots('next'); },
- areasNext(){ go(inPersonOK()?'m-mode':'m-gender'); if(!inPersonOK())S.mode='virtual'; },
+ areasNext(){ if(S.flow==='provider'){applyPre(); return go('slots');} go(inPersonOK()?'m-mode':'m-gender'); if(!inPersonOK())S.mode='virtual'; },
  modeNext(){ if(!S.mode)S.mode='any'; if(S.mode==='in-person')return go('m-location'); S.locIds=[]; A.afterMode(); },
  afterMode(){ if(S.flow==='next')return A.toSlots('next'); go('m-gender') },
  locNext(){ const ids=nearbyLocs().map(l=>l.id); S.locIds=(S.locIds||[]).filter(id=>ids.includes(id));
@@ -1311,6 +1323,9 @@ function applyPre(){S._preApplied=false; if(!S.pre||!S.pre.date)return; const m=
   const b=S.book; if(daySlots(b,S.pre.date,m).some(([t])=>t===S.pre.time)){S.sel={date:S.pre.date,time:S.pre.time,mode:m};S.calMonth=new Date(S.pre.date.getFullYear(),S.pre.date.getMonth(),1);S._preApplied=true;}}
 const DX='<form method="dialog" class="dlg-x"><button aria-label="Close dialog"></button></form>';
 function stub(name){const d=$('#dlg'); d.innerHTML=`<h2 id="dlg-h">${name}</h2><p>Not part of this prototype. This is where the existing page or flow would open.</p><form method="dialog">${Btn('Close','','btn--primary')}</form>${DX}`; d.showModal();}
+function showLocConfirm(){const d=$('#dlg'); d.innerHTML=`<h2 id="dlg-h">Before you continue</h2><p>This location offers therapy services. Is that what you’re looking for today?</p><div class="btn-row">${Btn('Yes, continue booking','data-do="locYes"','btn--primary')}${Btn('No, help me find the right service','data-do="locNo"')}</div>${DX}`; d.showModal();}
+A.locYes=()=>{$('#dlg').close(); S.pre={mode:'in-person',date:S.sel.date,time:S.sel.time}; go('landing');};
+A.locNo=()=>{$('#dlg').close(); S=blank(); go('landing');};
 function showTaken(slots){const d=$('#dlg'); const alts=slots.filter(([t])=>t!==S.sel.time).slice(0,3);
   d.innerHTML=`<h2 id="dlg-h">That time is no longer available</h2><p>Someone else just booked ${S.sel.time} on ${fmtLong(S.sel.date)}. Here are other times that day:</p>
   <div class="pills">${alts.map(([t])=>`<button type="button" class="pill" data-do="altTime:${t}">${t}</button>`).join('')}</div>
