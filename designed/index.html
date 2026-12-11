@@ -352,6 +352,14 @@ dialog h2{padding-right:56px}
 .sec--white{background:#fff}
 .sec--light{background:var(--surface-warm-subtle)}
 .sec--warm{background:#fcf4e4}
+.sec--loccar{background:var(--surface-warm-muted);padding-bottom:64px}
+.pg .ln.ln--arrow{text-decoration:none}.pg .ln.ln--arrow:hover{text-decoration:underline}
+.lcard{gap:16px}
+.lcard h3{font-weight:600}
+.lcard .ln,.lcard .ph{font-size:16px;line-height:22px}
+.lcard__b{display:flex;flex-direction:column;gap:24px;align-items:stretch}
+.lcard__d{display:flex;flex-direction:column;gap:12px}
+
 .sec--cta{background:#f9edd0}
 .sec .wrap{display:flex;flex-direction:column;gap:48px}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
@@ -379,6 +387,7 @@ dialog h2{padding-right:56px}
 .sbs--rev .sbs__t{padding:0 0 0 96px}
 .sbs--one{grid-template-columns:1fr}.sbs--c .sbs__t{max-width:768px;margin:0 auto;padding:0}
 .sbs__m{height:450px;position:relative}
+.find-t{font-size:20px;line-height:28px;margin:24px 0 0}
 .sbs__m--shape img{border-radius:24px 24px 224px 24px}
 .sbs__m--play{height:381px}
 .play{position:absolute;left:24px;bottom:24px;width:76px;height:76px;border-radius:50%;border:2px solid var(--border-action);background:var(--surface-action-secondary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='28' viewBox='0 0 24 28'%3E%3Cpath d='M2 2l20 12L2 26z' fill='%23006b70'/%3E%3C/svg%3E") 55% 50%/24px no-repeat;cursor:pointer}
@@ -408,8 +417,8 @@ dialog h2{padding-right:56px}
 .pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .is-mobile .pcards{grid-template-columns:1fr}
 .pcard img{width:100%;aspect-ratio:392/532;object-fit:cover;border-radius:var(--radius-xl);display:block}
-.car-ctl{display:flex;gap:8px;align-items:center;justify-content:flex-end}
-.dots2{display:flex;gap:8px;margin-right:12px}.dots2 i{width:8px;height:8px;border-radius:50%;background:#4f7f82}.dots2 i.on{width:24px;border-radius:8px;background:var(--surface-action-primary)}
+.car-ctl{display:flex;gap:12px;align-items:center;justify-content:flex-end}
+.dots2{display:flex;gap:8px;margin-right:12px}.dots2 i{width:8px;height:8px;border-radius:50%;background:#668a8d}.dots2 i.on{width:24px;border-radius:8px;background:var(--surface-action-primary)}
 .circ{width:48px;height:48px;border-radius:50%;border:2px solid var(--border-action);background:var(--surface-action-secondary) center/12px no-repeat;cursor:pointer}
 .circ.prev{background-image:url(assets/chev-left.svg)}.circ.next{background-image:url(assets/chev-right.svg)}
 .faq{display:grid!important;grid-template-columns:1fr 2fr;gap:48px!important;align-items:start}
@@ -450,6 +459,24 @@ dialog h2{padding-right:56px}
 .band--c:before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1512 242%22 preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 x2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23e3f1fb%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%239edbe2%22/%3E%3Cstop offset=%221%22 stop-color=%22%23cfeaf1%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M0 0H1512V36C1100 58 820 108 410 140C260 152 120 158 0 154Z%22 fill=%22%23fbf8ee%22/%3E%3Cpath d=%22M0 154C120 158 260 152 410 140C820 108 1100 58 1512 36V74C1100 82 820 124 410 160C270 172 120 190 0 212Z%22 fill=%22url%28%23g%29%22/%3E%3C/svg%3E")}
 .band--loc:before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1512 242%22 preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 x2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23e3f1fb%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%239edbe2%22/%3E%3Cstop offset=%221%22 stop-color=%22%23cfeaf1%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M0 0H1512V36C1100 58 820 108 410 140C260 152 120 158 0 154Z%22 fill=%22%23f9eed2%22/%3E%3Cpath d=%22M0 154C120 158 260 152 410 140C820 108 1100 58 1512 36V74C1100 82 820 124 410 160C270 172 120 190 0 212Z%22 fill=%22url%28%23g%29%22/%3E%3C/svg%3E")}
 .band .wrap{position:relative;z-index:1}
+/* Location decision band: spacing from Design file (decision-band 3470:31543) */
+.pg--loc .pg-top{padding-bottom:0}
+.is-mobile .pg--loc .pg-top{padding:40px 0}
+.is-mobile .page--provider-page .pg-top,.is-mobile .page--provider-other-page .pg-top{padding-top:40px}
+.is-mobile .pg--loc h1.pg-name{font-size:36px;line-height:43px}
+.is-mobile .pg--loc .infocard{gap:32px;border-radius:16px;font-size:18px;line-height:25px}
+.is-mobile .pg--loc .loc-media>img{height:304px}
+.pg--loc .loc-media .car-ctl{gap:32px;justify-content:center}
+.pg--loc .loc-media .car-ctl .prev{order:0}.pg--loc .loc-media .car-ctl .dots2{order:1;margin:0}.pg--loc .loc-media .car-ctl .next{order:2}
+.band--loc{padding:80px 0 128px}
+.band--loc .book{padding:48px;gap:24px;border-radius:32px;box-shadow:0 4px 12px rgba(93,128,130,.25)}
+.band--loc .book__t{font-size:48px;line-height:58px}
+.band--loc .book .slots{margin-top:0}
+.is-mobile .band--loc{padding:134px 0 80px}
+.is-mobile .band--loc:before{height:98px}
+.is-mobile .band--loc .book{padding:24px 16px;gap:16px;border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.is-mobile .band--loc .book__t{font-size:30px;line-height:36px}
+.is-mobile .band--loc .book .slots{margin-top:8px}
 .ins{border-radius:24px;overflow:hidden;max-width:1024px;margin:0 auto}
 .ins__top{padding:56px 160px 48px;display:flex;flex-direction:column;gap:24px;align-items:center;background:var(--surface-warm-subtle)}
 .ins__top .lead{max-width:640px}
@@ -504,6 +531,7 @@ dialog h2{padding-right:56px}
 /* ===== Entry-point simulation pages (provider / location / service / launcher). Not in the Figma designs; kept in the same palette. ===== */
 .page--provider-page>.col,.page--provider-other-page>.col,.page--location-page>.col{background:none;border:0;border-radius:0;padding:0;max-width:1224px}
 .page--service-page,.page--entry{padding:0}
+.is-mobile .page--provider-page,.is-mobile .page--provider-other-page,.is-mobile .page--location-page,.is-mobile .page--service-page,.is-mobile .page--entry{padding:0}
 .col--wide{max-width:1224px}
 .crumb{font-size:16px;line-height:22px}
 .crumb a{font-weight:400;text-decoration:underline}
@@ -663,9 +691,9 @@ const atSel=p=>{const s=selLocs(); return !s.length||s.some(l=>l.loc===p.loc);};
    ===================================================================== */
 const today=new Date(); today.setHours(0,0,0,0);
 const OTHER_PROVIDERS=[ // providers who are not therapists: no booking calendar, we explain how to get started instead
- {id:'nm',n:'Nicole Mavrides',role:'Psychiatrist',creds:'MD',svc:'med',cta:'Book an intake',step:'Your first appointment will be a virtual assessment with a therapist. After the assessment, we’ll consider your preference alongside your clinical needs to determine the best provider match for ongoing care.'},
- {id:'np',n:'Priya Nair',role:'Psychiatric Nurse Practitioner',creds:'PMHNP-BC',svc:'med',cta:'Book an intake',step:'Your first appointment will be a virtual assessment with a therapist. After the assessment, we’ll consider your preference alongside your clinical needs to determine the best provider match for ongoing care.'},
- {id:'pc',n:'Dana Whitfield',role:'Parent Coach',creds:'MS',svc:'parent',cta:'Book a consultation',step:'The first step is a free consultation with our team. We’ll discuss the challenges you’re facing, consider your coach preference, determine whether parent coaching aligns with your family’s needs, and help you understand the next steps.'}];
+ {id:'nm',n:'Nicole Mavrides',role:'Psychiatrist',creds:'MD',svc:'med',areas:['ADHD','Anxiety','Depression','Bipolar Disorder'],aud:'Teens, Adults',typeLabel:'Care type',therapyType:'Medication management',offers:'Medication & Psychiatry',st:['NJ','NY'],modes:['virtual'],edu:'[Placeholder] Medical school and residency',lang:['English'],cta:'Book an intake',step:'Your first appointment will be a virtual assessment with a therapist. After the assessment, we’ll consider your preference alongside your clinical needs to determine the best provider match for ongoing care.'},
+ {id:'np',n:'Priya Nair',role:'Psychiatric Nurse Practitioner',creds:'PMHNP-BC',svc:'med',areas:['ADHD','Anxiety','Depression','OCD'],aud:'Kids, Teens, Adults',typeLabel:'Care type',therapyType:'Medication management',offers:'Medication & Psychiatry',st:['NJ','NY'],modes:['virtual'],edu:'[Placeholder] Nursing degree and certification',lang:['English','Spanish'],cta:'Book an intake',step:'Your first appointment will be a virtual assessment with a therapist. After the assessment, we’ll consider your preference alongside your clinical needs to determine the best provider match for ongoing care.'},
+ {id:'pc',n:'Dana Whitfield',role:'Parent Coach',creds:'MS',svc:'parent',areas:['Parenting','Behavioral Issues','Executive Functioning'],aud:'Parents of kids and teens',typeLabel:'Care type',therapyType:'Parent coaching',offers:'Parent Coaching',st:['NJ','NY','CT','FL','TX'],modes:['virtual'],edu:'[Placeholder] Degree and coaching certification',lang:['English'],selfPayOnly:'[Placeholder] Parent coaching is not billed to insurance. Rates are shared during your free consultation.',cta:'Book a consultation',step:'The first step is a free consultation with our team. We’ll discuss the challenges you’re facing, consider your coach preference, determine whether parent coaching aligns with your family’s needs, and help you understand the next steps.'}];
 const blank=()=>({entry:null,provider:null,interest:null,service:null,condition:null,location:null,pre:null,
   who:null,f:{},heard:null,svc:null,ins:null,areas:[],mode:null,gender:null,langs:[],incVirtual:false,
   book:null,locIds:[],sel:{date:null,time:null,mode:null},calMonth:null,err:{},hist:[],screen:'entry',taken:false,takenShown:false,assigned:null});
@@ -851,7 +879,7 @@ function BookPanel(o){ // the real booking component (date picker, times, confir
   <div class="slots__col slots__confirm">${S.sel.time?`<h3>Great, let’s get you scheduled!</h3>${confirm}`:''}</div></div></section>`;}
 
 /* shared sections */
-function ProvCarousel(){return `<section class="sec sec--warm" data-component="ProviderCarousel"><div class="wrap"><div class="sec-head"><div><h2 class="sec-t">More providers you might like</h2><p class="sec-sub">Optional description</p></div>${Btn('See all providers','data-do="stub:All providers"')}</div>
+function ProvCarousel(o={}){return `<section class="sec ${o.cls||'sec--warm'}" data-component="ProviderCarousel"><div class="wrap"><div class="sec-head"><div><h2 class="sec-t">${o.title||'More providers you might like'}</h2><p class="sec-sub">Optional description</p></div>${Btn('See all providers','data-do="stub:All providers"')}</div>
  <div class="pcards">${[['jw-car1','Maria Ramírez, LCSW'],['jw-car2','Marcia Stewart, LCSWR'],['jw-car3','Lucas Reynolds, MD, FAPA']].map(([i,n])=>`<a class="pcard" href="#" data-do="stub:${n}" aria-label="${n}, virtual and in-person, available Oct 5">${PG_IMG(i,n)}</a>`).join('')}</div>${Ctl(5)}</div></section>`;}
 function Resources(title,tag,imgs,btn){return `<section class="sec sec--light" data-component="FeaturedResources"><div class="wrap"><h2 class="sec-t sec-t--muted">${title}</h2>
  <div class="rgrid">${imgs.map(i=>`<article class="rcard">${PG_IMG(i,'')}<p class="rmeta">Article <span></span> August 1, 2026</p><h3>Managing Anxiety: Cognitive and Behavioral Approaches</h3><p>Discover practical methods to reduce anxiety symptoms and enhance daily functioning through therapy and lifestyle changes.</p><span class="rtag">${tag}</span></article>`).join('')}</div>
@@ -873,6 +901,20 @@ function SiteFooter(){
  <div class="sfoot__crisis">Having a mental health crisis? Text or call 988 for immediate 24/7 support</div>
  <p class="sfoot__legal">© 2026 PM Mental Health. All Rights Reserved. <a href="#">Privacy Policy</a> | <a href="#">HIPAA Notice</a> | <a href="#">Terms of Use</a> | <a href="#">Accessibility Statement</a></p></div></footer>`;}
 
+function ProvDetails(p){
+ const F=(k,v,c='')=>`<div class="fld ${c}"><dt>${k}</dt><dd>${v}</dd></div>`;
+ const row=(t,body)=>`<div class="drow"><h3>${t}</h3><dl class="dgrid">${body}</dl></div>`;
+ const ins=p.selfPayOnly
+  ?`<div class="drow"><h3>Covered insurance</h3><div class="dgrid dgrid--ins"><p class="full">${p.selfPayOnly}</p></div></div>`
+  :`<div class="drow"><h3>Covered insurance</h3><div class="dgrid dgrid--ins"><p class="full">${p.n} accepts the following insurance plans. Self-pay is also an option.</p>
+   <div class="logos full">${['aetna','cigna','anthem','horizon','pcg'].map(l=>`<img src="assets/pages/logo-${l}.jpg" alt="${l}">`).join('')}</div>
+   ${p.st.map(s=>`<div class="fld"><dt>${ST_FULL[s]}</dt><dd>${(INS[s]||[]).slice(0,3).join('<br>')}</dd></div>`).join('')}
+   <p class="note full">Paying out of pocket? <a href="#" data-do="stub:Self-pay">Self-pay</a> is also an option.</p></div></div>`;
+ return `<section class="sec sec--white sec--details" data-component="Provider Details"><div class="wrap">
+  ${row('Specialty',F('Concerns',p.areas.join(', '),'full')+F('Life stage',p.aud)+F(p.typeLabel||'Therapy type',p.therapyType||'')+F('Services',p.offers))}
+  ${row('Location',F('Licensed in',p.st.map(s=>ST_FULL[s]).join(', '))+F('Appointment type',p.modes.map(m=>m==='virtual'?'Virtual':'In-Person').join(', '))+(p.addr?F('In-person practice address',`${p.addr}<br><a class="ln" href="#" data-do="stub:Location page">Learn more about this location →</a>`,'full'):''))}
+  ${row('Education and background',F('Education',p.edu||'')+F('Languages spoken',p.lang.join(', ')))}
+  ${ins}</div></section>`;}
 def('provider-page','00a Provider page (entry point)',{step:null,notes:[N('Prototype entry point','Simulates the provider profile page a visitor books from (Figma: Provider Profile). The booking component is the real date and time picker: the visitor can change type, date and time, then “Book Appointment” starts the flow with that choice remembered.')],render(){
  const p=PROVIDERS[0];
  const both=p.modes.includes('virtual')&&p.modes.includes('in-person');
@@ -883,14 +925,7 @@ def('provider-page','00a Provider page (entry point)',{step:null,notes:[N('Proto
   <div class="pg-hero__img">${PG_IMG('jw-hero','Photo of '+p.n)}</div></div>
   ${BookPanel({b:S.book,title:`Book initial assessment with ${p.n}`,both,addr:p.addr,type:'Virtual',action:'providerBook'})}</div></section>
  <section class="sec sec--white" data-component="SideBySide"><div class="wrap sbs"><div class="sbs__t"><h2 class="sec-t">About this provider</h2><p class="lead">${(p.about||[''])[0]}</p><a class="ln" href="#" data-do="stub:Full bio">Read More</a></div><div class="sbs__m sbs__m--play">${PG_IMG('jw-about','')}<button type="button" class="play" aria-label="Play video" data-do="stub:Provider video"></button></div></div></section>
- <section class="sec sec--white sec--details" data-component="Provider Details"><div class="wrap">
-  ${row('Specialty',F('Concerns',p.areas.join(', '),'full')+F('Life stage',p.aud)+F('Therapy type',p.therapyType||'')+F('Services',p.offers))}
-  ${row('Location',F('Licensed in',p.st.map(s=>ST_FULL[s]).join(', '))+F('Appointment type',p.modes.map(m=>m==='virtual'?'Virtual':'In-Person').join(', '))+F('In-person practice address',`${p.addr}<br><a class="ln" href="#" data-do="stub:Location page">Learn more about this location →</a>`,'full'))}
-  ${row('Education and background',F('Education',p.edu||'')+F('Languages spoken',p.lang.join(', ')))}
-  <div class="drow"><h3>Covered insurance</h3><div class="dgrid dgrid--ins"><p class="full">${p.n} accepts the following insurance plans. Self-pay is also an option.</p>
-   <div class="logos full">${['aetna','cigna','anthem','horizon','pcg'].map(l=>`<img src="assets/pages/logo-${l}.jpg" alt="${l}">`).join('')}</div>
-   ${p.st.map(s=>`<div class="fld"><dt>${ST_FULL[s]}</dt><dd>${(INS[s]||[]).slice(0,3).join('<br>')}</dd></div>`).join('')}
-   <p class="note full">Paying out of pocket? <a href="#" data-do="stub:Self-pay">Self-pay</a> is also an option.</p></div></div></div></section>
+ ${ProvDetails(p)}
  ${Resources('Resources written by this provider','Anxiety',['res-p1','res-p2','res-p3'],'See more resources by this provider')}
  ${ProvCarousel()}${CTAsec(Btn('Get Started','data-do="providerBook"','btn--primary'))}</div>`}});
 
@@ -899,28 +934,27 @@ def('provider-other-page','00d Provider page: psychiatrist, nurse practitioner, 
  return `<div class="pg" data-component="Provider Page">
  <section class="pg-top"><div class="wrap"><div class="pg-hero"><div class="pg-hero__t">${Crumbs('Meet Our Providers',o.n)}<h1 id="h1" tabindex="-1" class="pg-name">${o.n}</h1><p class="pg-role">${o.role}</p><p class="pg-role">${o.creds}</p></div><div class="pg-hero__img">${PG_IMG('jw-hero','Photo of '+o.n)}</div></div>
  <section class="book book--start" data-component="Getting Started Box"><h2 class="book__t">How to get started with ${o.n.split(' ')[0]}</h2><p class="lead">${o.step}</p><div class="btn-row">${Btn(o.cta,'data-do="otherGo"','btn--primary')}</div></section></div></section>
- <section class="sec sec--white"><div class="wrap sbs sbs--one"><div class="sbs__t"><h2 class="sec-t">About this provider</h2><p class="lead">[Placeholder] Provider bio and approach.</p></div></div></section>
- ${CTAsec(Btn('Get Started','data-do="otherGo"','btn--primary'))}</div>`}});
+ <section class="sec sec--white" data-component="SideBySide"><div class="wrap sbs"><div class="sbs__t"><h2 class="sec-t">About this provider</h2><p class="lead">[Placeholder] Provider bio and approach.</p><a class="ln" href="#" data-do="stub:Full bio">Read More</a></div><div class="sbs__m sbs__m--play">${PG_IMG('jw-about','')}<button type="button" class="play" aria-label="Play video" data-do="stub:Provider video"></button></div></div></section>
+ ${ProvDetails(o)}${CTAsec(Btn('Get Started','data-do="otherGo"','btn--primary'))}</div>`}});
 
-def('location-page','00b Location page (entry point)',{step:null,notes:[N('Confirm the service at this location','Since not every service is offered at every location, “Book Appointment” opens a “Before you continue” pop-up stating what this location offers (therapy). “Yes, Continue Booking” goes on to the flow; “No, Help Me Find the Right Service” sends them to the beginning of the Get started journey.'),N('Visual design follow-up','The location page needs a visual design pass: the new Services offered block and the reordered sections (booking, then Find us) should be reviewed together for spacing, rhythm and balance. Not addressed in this prototype.'),N('Prototype entry point','Simulates an individual location page (Figma: Individual Location Page). The booking component is in-person only. “Book Appointment” starts the flow with this location remembered and in-person pre-selected.')],render(){
+def('location-page','00b Location page (entry point)',{step:null,notes:[N('Services block: one service or several','If a location offers only therapy, which is common, we show the single therapy block shown here (image and text side by side). If a location offers more than one service, this section switches to the services grid, with one card per service. The services list per location drives this, the info card line and the “Before you continue” pop-up.'),N('Confirm the service at this location','Since not every service is offered at every location, “Book Appointment” opens a “Before you continue” pop-up stating what this location offers (therapy). “Yes, Continue Booking” goes on to the flow; “No, Help Me Find the Right Service” sends them to the beginning of the Get started journey.'),N('Matches the updated design','Layout follows the updated Individual Location Page in the design file: “Services offered at this location” line in the info card, “Find us” inside “About this location” next to the map, and a Therapy services block (image left, text right) before the urgent care sections.'),N('Prototype entry point','Simulates an individual location page (Figma: Individual Location Page). The booking component is in-person only. “Book Appointment” starts the flow with this location remembered and in-person pre-selected.')],render(){
  const L=LOCATION, [street,city]=[L.addr.split(', ')[0],L.addr.split(', ').slice(1).join(', ')], nm=L.name+', '+L.state;
  const hrs=['Sunday: 8:00 AM - 10:00 PM','Monday: 8:00 AM - 10:00 PM','Tuesday: 10:00 AM - 10:00 PM','Wednesday: 10:00 AM - 10:00 PM','Thursday: 10:00 AM - 10:00 PM','Friday: 10:00 AM - 10:00 PM','Saturday: 8:00 AM - 10:00 PM'];
  const addr=`<a class="ln ln--b" href="#" data-do="stub:Directions">${street}<br>${city}</a>`;
  const locs=[['Bensonhurst, NY','1823 86th Street','Brooklyn, NY 11214'],['Commack, NY','6218 Jericho Tpke','Commack, NY 11725'],['Forest Hills, NY','70-20 Austin Street','Forest Hills, NY 11375'],['Mamaroneck, NY','620 East Boston Post Road','Mamaroneck, NY 10543']];
  return `<div class="pg pg--loc" data-component="Location Page">
  <section class="pg-top"><div class="wrap">${Crumbs('Locations',nm)}<h1 id="h1" tabindex="-1" class="pg-name">${nm}</h1>
-  <div class="loc-head"><div class="infocard"><p>${addr}</p><div class="hrs"><p><b>Hours:</b></p><ul>${hrs.map(h=>`<li>${h}</li>`).join('')}</ul><p>All times are displayed in EDT</p></div><p><b>Phone:</b> <a class="ln ln--b" href="#" data-do="stub:Call">516-738-5600</a></p><p><b>Note:</b> All mental health related visits are by appointment only, we do not accept walk-ins. Please click below to schedule your visit or give us a call</p></div>
+  <div class="loc-head"><div class="infocard"><p>${addr}</p><div class="hrs"><p><b>Hours:</b></p><ul>${hrs.map(h=>`<li>${h}</li>`).join('')}</ul><p>All times are displayed in EDT</p></div><p><b>Phone:</b> <a class="ln ln--b" href="#" data-do="stub:Call">516-738-5600</a></p><p><b>Services offered at this location:</b><br>Therapy</p><p><b>Note:</b> All mental health related visits are by appointment only, we do not accept walk-ins. Please click below to schedule your visit or give us a call</p></div>
   <div class="loc-media">${PG_IMG('loc-hero','Photo of the '+L.name+' location')}${Ctl(4)}</div></div></div></section>
  <section class="band band--loc" data-component="Decision Band"><div class="wrap">${BookPanel({b:S.book,title:'Book initial assessment at this location',both:false,type:'In-person',addr:L.addr,action:'locationBook'})}</div></section>
- <section class="sec sec--white" data-component="Find us"><div class="wrap"><h2 class="sec-t">Find us</h2><div class="findus"><div class="infocard infocard--s"><p>${addr}</p><p>Phone: <a class="ln ln--b" href="#" data-do="stub:Call">516-738-5600</a></p></div><div class="map">${PG_IMG('loc-map','Map showing the '+L.name+' location')}</div></div></div></section>
- <section class="sec sec--white"><div class="wrap sbs sbs--one sbs--c"><div class="sbs__t"><h2 class="sec-t">About this location</h2><p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></div></section>
- <section class="sec sec--light sec--tight" data-component="ServiceGrid"><div class="wrap"><h2 class="sec-t">Services offered at this location</h2><p class="lead">Right now, in-person visits at this location are for therapy. Looking for another service? Many are available virtually.</p><div class="svc"><article>${PG_IMG('svc1','Therapy')}<h3>Therapy</h3><p>${'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.'}</p><p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>${Btn('Learn more about therapy','data-do="stub:Therapy"')}</article></div></div></section>
- <section class="sec sec--light"><div class="wrap sbs sbs--rev"><div class="sbs__m sbs__m--shape">${PG_IMG('loc-side','')}</div><div class="sbs__t"><h2 class="sec-t">A Partnership with Urgent Care</h2><p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>${Btn('Visit '+L.name+' Urgent Care','data-do="stub:Urgent care"')}</div></div></section>
- <section class="sec sec--light"><div class="wrap sbs"><div class="sbs__t"><h2 class="sec-t">Heading 2</h2><p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div><div class="sbs__m sbs__m--shape">${PG_IMG('loc-side2','')}</div></div></section>
- ${ProvCarousel()}
- <section class="sec sec--warm" data-component="LocationCarousel"><div class="wrap"><div class="sec-head"><h2 class="sec-t">Other in-person locations near me</h2><div class="car-ctl"><button type="button" class="circ prev" aria-label="Previous" data-do="stub:Carousel"></button><button type="button" class="circ next" aria-label="Next" data-do="stub:Carousel"></button></div></div>
-  <div class="lgrid">${locs.map(l=>`<article class="lcard"><h3>${l[0]}</h3><p><a class="ln ln--b" href="#" data-do="stub:Directions">${l[1]}<br>${l[2]}</a></p><p class="ph">Phone: <a class="ln ln--b" href="#" data-do="stub:Call">516-738-5600</a></p>${Btn('View location','data-do="stub:Location page"')}</article>`).join('')}</div>
-  <p class="ctr"><a class="ln" href="#" data-do="stub:Locations">See more in-person locations →</a></p></div></section>
+ <section class="sec sec--white" data-component="Location Details"><div class="wrap sbs"><div class="sbs__t"><h2 class="sec-t">About this location</h2><p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><h3 class="find-t">Find us</h3><p>${addr}</p><p><b>Phone:</b> <a class="ln ln--b" href="#" data-do="stub:Call">516-738-5600</a></p></div><div class="sbs__m map">${PG_IMG('loc-map','Map showing the '+L.name+' location')}</div></div></section>
+ <section class="sec sec--light" data-component="ServiceGrid"><div class="wrap sbs sbs--rev"><div class="sbs__m sbs__m--shape">${PG_IMG('svc1','Therapy')}</div><div class="sbs__t"><h2 class="sec-t">Therapy services offered at this location</h2><p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p><p class="lead">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>${Btn('Learn more about therapy','data-do="stub:Therapy"')}</div></div></section>
+ <section class="sec sec--light"><div class="wrap sbs"><div class="sbs__t"><h2 class="sec-t">A Partnership with Urgent Care</h2><p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>${Btn('Visit '+L.name+' Urgent Care','data-do="stub:Urgent care"')}</div><div class="sbs__m sbs__m--shape">${PG_IMG('loc-side','')}</div></div></section>
+ <section class="sec sec--light"><div class="wrap sbs sbs--rev"><div class="sbs__m sbs__m--shape">${PG_IMG('loc-side2','')}</div><div class="sbs__t"><h2 class="sec-t">Heading 2</h2><p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></div></section>
+ ${ProvCarousel({title:'Providers at this location',cls:'sec--light'})}
+ <section class="sec sec--loccar" data-component="LocationCarousel"><div class="wrap"><div class="sec-head"><h2 class="sec-t">Other in-person locations near me</h2><div class="car-ctl"><button type="button" class="circ prev" aria-label="Previous" data-do="stub:Carousel"></button><button type="button" class="circ next" aria-label="Next" data-do="stub:Carousel"></button></div></div>
+  <div class="lgrid">${locs.map(l=>`<article class="lcard"><h3>${l[0]}</h3><div class="lcard__b"><div class="lcard__d"><p><a class="ln ln--b" href="#" data-do="stub:Directions">${l[1]}<br>${l[2]}</a></p><p class="ph">Phone: <a class="ln ln--b" href="#" data-do="stub:Call">516-738-5600</a></p></div>${Btn('View location','data-do="stub:Location page"')}</div></article>`).join('')}</div>
+  <p class="ctr"><a class="ln ln--arrow" href="#" data-do="stub:Locations">See more in-person locations →</a></p></div></section>
  ${FAQ()}${CTAsec(Btn('Get Started','data-do="locationBook"','btn--primary'))}</div>`}});
 
 def('service-page','00c Service / condition page (entry point)',{step:null,notes:[N('Prototype entry point','Simulates a condition page (Figma: Concern Page, Anxiety). Every “Get Started” on the page launches the booking flow with the condition remembered (it preselects the area of help later). Other links and the insurance checker are not part of this prototype.')],render(){
