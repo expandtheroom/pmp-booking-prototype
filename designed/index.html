@@ -460,6 +460,7 @@ dialog h2{padding-right:56px}
 .band--loc:before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1512 242%22 preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 x2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23e3f1fb%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%239edbe2%22/%3E%3Cstop offset=%221%22 stop-color=%22%23cfeaf1%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M0 0H1512V36C1100 58 820 108 410 140C260 152 120 158 0 154Z%22 fill=%22%23f9eed2%22/%3E%3Cpath d=%22M0 154C120 158 260 152 410 140C820 108 1100 58 1512 36V74C1100 82 820 124 410 160C270 172 120 190 0 212Z%22 fill=%22url%28%23g%29%22/%3E%3C/svg%3E")}
 .band .wrap{position:relative;z-index:1}
 /* Location decision band: spacing from Design file (decision-band 3470:31543) */
+.hdr--c{text-align:center}
 .pg--loc .pg-top{padding-bottom:0}
 .is-mobile .pg--loc .pg-top{padding:40px 0}
 .is-mobile .page--provider-page .pg-top,.is-mobile .page--provider-other-page .pg-top{padding-top:40px}
@@ -994,7 +995,7 @@ def('landing','01 Get started landing',{step:0,notes:[
  else if(S.condition)ctx=saved(`Interested in help with <strong>${S.condition}</strong>`);
  else if(S.service)ctx=saved(`Interested in <strong>${SERVICES.find(s=>s.id===S.service).l}</strong>`);
  else if(S.location)ctx=saved(`Booking at our <strong>${S.location.name}</strong> location · ${S.location.addr}${S.pre&&S.pre.date?` · ${fmtShort(S.pre.date)} at ${S.pre.time}`:''}`);
- return `<div class="col col--wide">${Header('Let’s get you scheduled','It takes about 3 minutes. Here’s what to expect.')}${ctx}
+ return `<div class="col col--wide"><div class="hdr--c">${Header('Let’s get you scheduled','It takes about 3 minutes. Here’s what to expect.')}</div>${ctx}
  <div class="steps">${[['A little about you','We’ll begin with a few questions about who this appointment is for.'],['Find the right fit','We’ll help match you with the options that fit your needs.'],['Choose a time','Select an appointment that works for your schedule.'],['Review & confirm','Review your information and complete a few final details.']].filter((_,i)=>!(i===1&&(S.provider||S.interest))&&!(i===2&&S.provider)).map((s,i)=>`<div class="step" data-component="Step Card"><span class="step__n">${i+1}</span><strong>${s[0]}</strong><span class="small">${s[1]}</span></div>`).join('')}</div>
  <div class="btn-row">${Btn('Get started','data-go="who"','btn--primary')}</div>
  <div class="landing-help" data-component="Existing patient note"><p><strong>Already a patient? Call <a href="tel:${PHONE}">${PHONE}</a>.</strong></p><p>Current patients should call our team for appointment changes, questions, or scheduling assistance.</p><p><strong>New to our practice?</strong> Continue with online booking above.</p><p><strong>If you or someone you know is having a mental health crisis or is at risk of harming themselves or someone else, call 988 or visit <a href="https://988lifeline.org" target="_blank" rel="noopener">988lifeline.org</a>.</strong></p></div></div>`}});
